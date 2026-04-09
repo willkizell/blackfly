@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story — Black Fly Beverage Company</title>
+<meta name="description" content="The Black Fly story: Ontario's first micro-distillery, founded in 2005 with a vision for more natural, less sweet craft spirit beverages.">
+<link rel="icon" type="image/png" href="../Assets/blackflyfavicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+@font-face {
+  font-family: 'Confidential';
+  src: url('../Assets/Confidential.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --blue: #187cbe;
+  --blue-dark: #0d5fa0;
+  --blue-light: #e8f4fc;
+  --blue-mid: #d0eaf8;
+
+  --ink: #111111;
+  --ink-mid: #444444;
+  --ink-muted: #777777;
+  --ink-faint: #bcc2ca;
+
+  --surface: #ffffff;
+  --surface-raised: #f7f9fb;
+  --surface-line: #e8eaed;
+
+  --font-display: 'Confidential', Impact, 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --ease-main: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar { display: none; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--surface);
+  color: var(--ink);
+  overflow-x: hidden;
+  padding-top: 100px;
+}
+
+body.mobile-menu-open { overflow: hidden; }
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+
+.announce-bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 36px;
+  background: var(--blue);
+  z-index: 1000;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+}
+.announce-track-wrap {
+  overflow: hidden; width: 100%; height: 100%; display: flex; align-items: center;
+}
+.announce-track {
+  display: flex; white-space: nowrap;
+  animation: marquee 30s linear infinite; will-change: transform;
+}
+.announce-track span {
+  font-family: var(--font-body); font-size: 11px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.20em; color: rgba(255,255,255,0.92); display: block;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.nav-brand {
+  position: fixed; top: 10px; left: 5.5vw; z-index: 1200;
+  display: flex; flex-direction: row; align-items: flex-end; pointer-events: none;
+  transition: top 0.45s var(--ease-main), left 0.45s var(--ease-main);
+}
+.nav-brand-logo { display: block; flex-shrink: 0; pointer-events: all; }
+.nav-brand-logo img {
+  height: 210px; width: auto; display: block;
+  transition: height 0.45s var(--ease-main);
+}
+.nav-brand-text {
+  display: none; flex-direction: column; align-items: flex-start;
+  margin-left: -20px; margin-bottom: 48px; line-height: 1.1; gap: 0; pointer-events: none;
+}
+.nav-brand-text span {
+  display: block; font-family: var(--font-display); font-size: 18px;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue); white-space: nowrap;
+}
+.nav-brand.scrolled { top: 25px; left: 4vw; }
+.nav-brand.scrolled .nav-brand-logo img { height: 80px; }
+.nav-brand.scrolled .nav-brand-text { opacity: 0; pointer-events: none; }
+
+nav {
+  position: fixed; top: 36px; left: 0; right: 0; height: 64px;
+  display: flex; align-items: center; justify-content: flex-end; padding: 0 4vw;
+  z-index: 1050;
+  background: rgba(0,0,0,0.96);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  overflow: visible;
+}
+nav::after {
+  content: ''; position: absolute; bottom: -10px; left: 0; right: 0; height: 14px;
+  pointer-events: none; z-index: 901;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 14' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L0,8 L6,7 L13,9 L19,6 L28,9 L34,7 L43,10 L51,8 L57,10 L66,7 L72,9 L81,6 L89,9 L97,8 L103,10 L114,7 L120,9 L129,8 L137,10 L143,7 L152,9 L158,8 L169,10 L175,7 L183,9 L192,8 L198,11 L207,8 L216,9 L222,7 L231,10 L239,8 L248,9 L254,7 L263,10 L271,8 L277,9 L286,7 L295,10 L301,8 L310,9 L318,7 L327,10 L333,8 L342,9 L351,7 L357,10 L366,8 L374,9 L380,7 L389,10 L397,8 L406,9 L412,11 L421,8 L429,9 L438,7 L444,10 L453,8 L461,9 L470,7 L476,10 L485,8 L493,9 L502,7 L508,10 L517,8 L525,9 L534,7 L540,10 L549,8 L558,9 L564,7 L573,10 L581,8 L590,9 L596,11 L605,8 L613,9 L622,7 L628,10 L637,8 L645,9 L654,7 L660,10 L669,8 L677,9 L686,7 L694,10 L700,8 L709,9 L718,7 L724,10 L733,8 L741,9 L750,7 L756,10 L765,8 L773,9 L782,7 L788,11 L797,8 L805,9 L814,7 L820,10 L829,8 L837,9 L846,7 L854,10 L860,8 L869,9 L878,7 L884,10 L893,8 L901,9 L910,7 L916,10 L925,8 L933,9 L942,7 L948,10 L957,8 L965,9 L974,11 L980,8 L989,9 L998,7 L1004,10 L1013,8 L1021,9 L1030,7 L1036,10 L1045,8 L1053,9 L1062,7 L1070,10 L1076,8 L1085,9 L1094,7 L1100,10 L1109,8 L1117,9 L1126,7 L1132,10 L1141,8 L1149,9 L1158,7 L1166,10 L1172,8 L1181,9 L1190,11 L1196,8 L1205,9 L1214,7 L1220,10 L1229,8 L1237,9 L1246,7 L1252,10 L1261,8 L1269,9 L1278,7 L1286,10 L1292,8 L1301,9 L1310,7 L1316,10 L1325,8 L1333,9 L1342,7 L1350,10 L1356,8 L1365,9 L1374,7 L1380,10 L1389,8 L1397,9 L1406,7 L1414,9 L1421,8 L1430,10 L1436,8 L1440,9 L1440,0 Z' fill='rgba(0,0,0,0.97)'/%3E%3C/svg%3E");
+  background-size: 100% 100%; background-repeat: no-repeat;
+}
+
+.nav-spacer { display: none; width: 120px; flex-shrink: 0; }
+.nav-links {
+  display: none; gap: 4px; list-style: none; align-items: center; margin: 0; padding: 0;
+  position: relative; z-index: 1;
+}
+.nav-links li { flex: 0 0 auto; position: relative; }
+.nav-links li.has-dropdown > a::after { content: ' ▾'; font-size: 9px; opacity: 0.6; vertical-align: middle; }
+.nav-dropdown {
+  display: none; position: absolute; top: 100%; left: 0; min-width: 200px;
+  background: rgba(0,0,0,0.97); border: 1px solid rgba(255,255,255,0.08);
+  border-top: 2px solid var(--blue); padding: 6px 0; z-index: 999;
+  backdrop-filter: blur(20px);
+}
+.nav-links li.has-dropdown:hover .nav-dropdown { display: block; }
+.nav-dropdown a {
+  display: block !important; font-family: 'Oswald', sans-serif !important;
+  font-size: 12px !important; font-weight: 400 !important; text-transform: uppercase !important;
+  letter-spacing: 0.10em !important; color: rgba(255,255,255,0.7) !important;
+  padding: 10px 20px !important; background: transparent !important; white-space: nowrap;
+  transition: color 0.2s ease, background 0.2s ease !important;
+}
+.nav-dropdown a:hover { color: #fff !important; background: var(--blue) !important; padding-left: 26px !important; }
+
+nav .nav-links a {
+  display: inline-block; font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 500;
+  line-height: 1; text-transform: uppercase; letter-spacing: 0.07em; color: #fff !important;
+  padding: 8px 12px; background: transparent !important; position: relative; white-space: nowrap;
+  flex-shrink: 0; transition: color 0.22s ease, background-color 0.22s ease;
+}
+nav .nav-links a:hover { color: #fff !important; background: var(--blue) !important; }
+nav .nav-links a.active-page { color: #fff !important; background: var(--blue) !important; }
+
+.nav-hamburger {
+  display: flex; flex-direction: column; gap: 6px; cursor: pointer;
+  padding: 10px; z-index: 1300; margin-left: auto;
+}
+.nav-hamburger span { display: block; width: 24px; height: 1.5px; background: white; transition: all 0.3s ease; }
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none; position: fixed; top: 100px; right: 0; bottom: 0;
+  width: min(84vw, 360px); padding: 28px 22px 36px;
+  background: rgba(0,0,0,0.97); border-left: 1px solid rgba(255,255,255,0.08);
+  box-shadow: -24px 0 80px rgba(0,0,0,0.45), 0 0 0 100vmax rgba(0,0,0,0.48);
+  z-index: 1025; flex-direction: column; align-items: flex-start; gap: 0;
+  opacity: 0; pointer-events: none; transform: translateX(100%);
+  transition: opacity 0.3s ease, transform 0.35s var(--ease-main); overflow-y: auto;
+}
+.mobile-menu.open { display: flex; opacity: 1; pointer-events: all; transform: translateX(0); }
+.mobile-menu a {
+  width: 100%; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-family: var(--font-body); font-size: 18px; font-weight: 700; color: white;
+  letter-spacing: 0.14em; text-transform: uppercase; transition: color 0.2s ease, padding-left 0.2s ease;
+}
+.mobile-menu a:hover { color: var(--blue); padding-left: 8px; }
+
+@media (min-width: 769px) {
+  nav { justify-content: space-between; }
+  .nav-brand-text { display: flex; }
+  .nav-spacer { display: block; }
+  .nav-links { display: flex !important; }
+  .nav-hamburger { display: none !important; }
+}
+
+.page-header {
+  position: relative;
+  padding: 140px 8vw 52px;
+  min-height: clamp(600px, 78vh, 760px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--surface);
+  border-bottom: 1px solid var(--surface-line);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.72) 0%,
+    rgba(255,255,255,0.56) 34%,
+    rgba(255,255,255,0.30) 56%,
+    rgba(255,255,255,0.10) 78%,
+    rgba(255,255,255,0.00) 100%
+  );
+  pointer-events: none;
+}
+
+.page-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('OUR STORY INFO.rtfd/cathy-and-rob.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 94% center;
+  filter: saturate(1.02);
+  pointer-events: none;
+}
+
+.page-header > * { position: relative; z-index: 2; }
+
+.page-header-eyebrow {
+  display: block;
+  font-family: var(--font-body); font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.30em;
+  color: var(--blue); margin-bottom: 14px;
+}
+
+.page-header-title {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 9vw, 130px); line-height: 0.88;
+  color: var(--ink); letter-spacing: 0.01em; margin-bottom: 24px;
+}
+
+.page-header-sub {
+  font-family: var(--font-body); font-size: 17px; font-weight: 500;
+  color: #2a2f36;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.45);
+  max-width: 620px; line-height: 1.68; margin-bottom: 30px;
+}
+
+.filter-bar { display: flex; gap: 0; flex-wrap: wrap; }
+.filter-btn {
+  font-family: 'Oswald', sans-serif; font-size: 12px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--ink-mid);
+  padding: 11px 24px; background: transparent;
+  border: 1px solid var(--surface-line);
+  cursor: pointer; margin-right: -1px; white-space: nowrap;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.filter-btn:hover { color: var(--blue); border-color: var(--blue); }
+
+.story-main {
+  padding: 56px 8vw 88px;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f4f8 100%);
+}
+
+.story-block {
+  background: var(--surface);
+  border: 1px solid var(--surface-line);
+  margin-bottom: 42px;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(320px, 1fr);
+}
+
+.story-copy { padding: 48px; }
+.story-image { min-height: 360px; }
+.story-image img { width: 100%; height: 100%; object-fit: cover; }
+
+.section-eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.30em;
+  color: var(--ink-faint);
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 4.8vw, 74px);
+  line-height: 0.9;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  margin-bottom: 18px;
+}
+
+.section-text {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--ink-mid);
+  line-height: 1.68;
+}
+
+.pillars {
+  padding: 70px 8vw 30px;
+  background: var(--surface);
+}
+
+.pillars-label {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.pillars-label span {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.30em;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.pillars-label::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--surface-line);
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--surface-line);
+  border: 1px solid var(--surface-line);
+}
+
+.pillar-card {
+  background: var(--surface);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 310px;
+}
+
+.pillar-icon {
+  width: calc(100% + 52px);
+  height: 180px;
+  margin: -26px -26px 8px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.pillar-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.pillar-copy {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink-muted);
+  line-height: 1.62;
+}
+
+.timeline {
+  padding: 40px 8vw 90px;
+  background: var(--surface);
+}
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.timeline-card {
+  border: 1px solid var(--surface-line);
+  background: var(--surface-raised);
+  overflow: hidden;
+}
+.timeline-card img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+}
+.timeline-card-body { padding: 24px; }
+
+.timeline-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 3.8vw, 56px);
+  line-height: 0.92;
+  margin-bottom: 12px;
+}
+
+.timeline-copy {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink-mid);
+  line-height: 1.65;
+}
+
+.feature-callout {
+  margin: 0 8vw 90px;
+  border: 1px solid var(--surface-line);
+  background: var(--blue);
+  color: #fff;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.feature-title {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 5vw, 70px);
+  line-height: 0.9;
+  margin-bottom: 14px;
+}
+
+.feature-copy {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.66;
+  color: rgba(255,255,255,0.84);
+}
+
+.feature-link {
+  justify-self: start;
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--blue);
+  background: #fff;
+  border: 1px solid #fff;
+  padding: 12px 24px;
+  transition: filter 0.2s ease;
+}
+.feature-link:hover { filter: brightness(0.93); }
+
+footer {
+  background: #0a0a0a;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 48px 8vw 32px;
+}
+.footer-main {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; gap: 24px;
+}
+.footer-left { display: flex; flex-direction: column; gap: 8px; }
+.footer-logo-img { height: 36px; width: auto; }
+.footer-tagline { font-family: var(--font-body); font-size: 11px; color: rgba(255,255,255,0.28); }
+.footer-links { display: flex; gap: 28px; flex-wrap: wrap; justify-content: flex-end; }
+.footer-links a {
+  font-family: 'Oswald', sans-serif; font-size: 12px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.10em; color: #fff; padding: 5px 8px;
+  transition: background-color 0.22s ease;
+}
+.footer-links a:hover { background: var(--blue); }
+.footer-copy { font-family: var(--font-body); font-size: 10px; color: rgba(255,255,255,0.18); white-space: nowrap; }
+.footer-disclaimer {
+  border-top: 1px solid rgba(255,255,255,0.04); padding-top: 20px; text-align: center;
+  font-family: var(--font-body); font-size: 10px; color: rgba(255,255,255,0.18); letter-spacing: 0.06em;
+}
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.8s var(--ease-main), transform 0.8s var(--ease-main); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  #mainNav .nav-links, #mainNav .nav-links * { display: none !important; visibility: hidden !important; }
+  #mainNav > ul.nav-links {
+    display: none !important; visibility: hidden !important; opacity: 0 !important;
+    pointer-events: none !important; width: 0 !important; height: 0 !important;
+    overflow: hidden !important; position: absolute !important; left: -9999px !important;
+  }
+  #hamburger.nav-hamburger {
+    display: flex !important; position: relative !important;
+    top: auto !important; right: auto !important; margin: 0 !important; z-index: 1400 !important;
+  }
+  nav, nav#mainNav { height: 64px; padding: 0 4vw; justify-content: flex-end !important; }
+  nav#mainNav::after { display: none !important; }
+  nav#mainNav > .nav-spacer { display: none !important; }
+  .nav-brand, .nav-brand.scrolled {
+    position: fixed !important; top: 42px !important; left: 4vw !important;
+    z-index: 1100 !important; transition: none !important;
+  }
+  .nav-brand .nav-brand-logo img,
+  .nav-brand.scrolled .nav-brand-logo img { height: 52px !important; transition: none !important; }
+  .nav-brand .nav-brand-text,
+  .nav-brand.scrolled .nav-brand-text { display: none !important; }
+  .mobile-menu:not(.open) {
+    display: none !important; opacity: 0 !important;
+    pointer-events: none !important; transform: translateX(100%) !important;
+  }
+  .mobile-menu.open { display: flex !important; }
+
+  .page-header { padding: 96px 5vw 40px; min-height: clamp(500px, 70vh, 660px); }
+  .page-header::after { background-position: 86% center; }
+  .page-header-title { font-size: clamp(52px, 16vw, 90px); }
+
+  .story-main { padding: 40px 5vw 56px; }
+  .story-grid { grid-template-columns: 1fr; }
+  .story-copy { padding: 32px 24px; }
+  .story-image { min-height: 270px; }
+
+  .pillars, .timeline { padding: 40px 5vw 56px; }
+  .pillar-grid { grid-template-columns: 1fr; }
+  .timeline-grid { grid-template-columns: 1fr; }
+
+  .feature-callout {
+    margin: 0 5vw 56px;
+    grid-template-columns: 1fr;
+    padding: 34px 24px;
+  }
+
+  .footer-main { flex-direction: column; text-align: center; }
+  .footer-links { display: none !important; }
+  .footer-copy { white-space: normal; text-align: center; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="announce-bar" aria-hidden="true">
+  <div class="announce-track-wrap">
+    <div class="announce-track">
+      <span>NOT TOO SWEET &nbsp;·&nbsp; REAL PURE JUICES &nbsp;·&nbsp; CANADIAN CRAFT &nbsp;·&nbsp; GLUTEN FREE &nbsp;·&nbsp; VEGAN &nbsp;·&nbsp; KOSHER &nbsp;·&nbsp; FIND YOUR FLAVOUR &nbsp;·&nbsp; ONTARIO'S FIRST MICRO-DISTILLERY &nbsp;·&nbsp; EST. 2005 &nbsp;·&nbsp; NOT TOO SWEET &nbsp;·&nbsp; REAL PURE JUICES &nbsp;·&nbsp; CANADIAN CRAFT &nbsp;·&nbsp; GLUTEN FREE &nbsp;·&nbsp; VEGAN &nbsp;·&nbsp; KOSHER &nbsp;·&nbsp; FIND YOUR FLAVOUR &nbsp;·&nbsp; ONTARIO'S FIRST MICRO-DISTILLERY &nbsp;·&nbsp; EST. 2005 &nbsp;·&nbsp;</span>
+    </div>
+  </div>
+</div>
+
+<div class="nav-brand" id="navBrand">
+  <a href="../index.html" class="nav-brand-logo">
+    <img src="../Assets/BlackFlyNeutralLogo.png" alt="Black Fly Beverage Company">
+  </a>
+  <div class="nav-brand-text" hidden>
+    <span>Spirit</span>
+    <span>Beverages</span>
+  </div>
+</div>
+
+<nav id="mainNav">
+  <div class="nav-hamburger" id="hamburger" role="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" tabindex="0">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<template id="desktopNavTemplate">
+  <div class="nav-spacer" aria-hidden="true"></div>
+  <ul class="nav-links" role="list">
+    <li><a href="../index.html">Home</a></li>
+    <li class="has-dropdown">
+      <a href="our-story.html" class="active-page">Our Story</a>
+      <div class="nav-dropdown">
+        <a href="our-story.html">Our Story</a>
+        <a href="https://www.blackflybooze.com/our-team" target="_blank" rel="noopener">Our Team</a>
+        <a href="https://www.blackflybooze.com/canadian" target="_blank" rel="noopener">Canadian</a>
+        <a href="https://www.blackflybooze.com/green-initiatives" target="_blank" rel="noopener">Green Initiatives</a>
+        <a href="https://www.blackflybooze.com/our-plant" target="_blank" rel="noopener">Our Plant</a>
+      </div>
+    </li>
+    <li><a href="../products.html">Our Products</a></li>
+    <li><a href="https://www.blackflybooze.com/media" target="_blank" rel="noopener">Media</a></li>
+    <li><a href="../where-to-buy.html">Where To Buy</a></li>
+    <li><a href="https://www.blackflybooze.com/testimonials" target="_blank" rel="noopener">Testimonials</a></li>
+    <li><a href="../contact.html">Contact</a></li>
+  </ul>
+</template>
+
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation" style="display:none;">
+  <a href="../index.html" onclick="closeMobileMenu()">Home</a>
+  <a href="our-story.html" onclick="closeMobileMenu()">Our Story</a>
+  <a href="../products.html" onclick="closeMobileMenu()">Our Products</a>
+  <a href="https://www.blackflybooze.com/media" target="_blank" rel="noopener" onclick="closeMobileMenu()">Media</a>
+  <a href="../where-to-buy.html" onclick="closeMobileMenu()">Where To Buy</a>
+  <a href="https://www.blackflybooze.com/testimonials" target="_blank" rel="noopener" onclick="closeMobileMenu()">Testimonials</a>
+  <a href="../contact.html" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<section class="page-header">
+  <span class="page-header-eyebrow reveal">// Black Fly Beverage Company</span>
+  <h1 class="page-header-title reveal" style="transition-delay:0.08s">OUR<br>STORY.</h1>
+  <p class="page-header-sub reveal" style="transition-delay:0.16s">Founded in 2005 by Cathy Siskind-Kelly and Rob Kelly, Black Fly started with one clear mission: craft spirit drinks that are more natural, less sweet, and built for real taste.</p>
+  <div class="filter-bar reveal" style="transition-delay:0.22s">
+    <button class="filter-btn" data-target="origin">Origin</button>
+    <button class="filter-btn" data-target="vision">Vision</button>
+    <button class="filter-btn" data-target="pillars">Why Black Fly</button>
+    <button class="filter-btn" data-target="timeline">Timeline</button>
+  </div>
+</section>
+
+<main class="story-main" id="origin">
+  <section class="story-block reveal">
+    <div class="story-grid">
+      <div class="story-copy">
+        <span class="section-eyebrow">Ontario's First Micro-Distillery</span>
+        <h2 class="section-title">Started Small.<br>Built to Bite.</h2>
+        <p class="section-text">Black Fly Beverage Company was founded in London, Ontario after receiving the first distillery license granted in Ontario in over 100 years. The company began in an historic downtown bank building where people could watch bottles roll off the line through street-level windows. From day one, the goal was to evolve the RTD category with quality ingredients, modern packaging, and a clear point of view on flavour: not too sweet.</p>
+      </div>
+      <div class="story-image">
+        <img src="OUR STORY INFO.rtfd/about-blackfly-feature-image.jpg" alt="Black Fly founders in early production era">
+      </div>
+    </div>
+  </section>
+
+  <section class="story-block reveal" id="vision">
+    <div class="story-grid">
+      <div class="story-image">
+        <img src="OUR STORY INFO.rtfd/keeping-it-real.png" alt="Keeping it real">
+      </div>
+      <div class="story-copy">
+        <span class="section-eyebrow">The Vision Behind Black Fly</span>
+        <h2 class="section-title">Evolution &amp;<br>Innovation.</h2>
+        <p class="section-text">Black Fly continues to focus on More Natural and Less Sweet ready-to-drink spirit beverages. Real juices, real cane sugar, real Canadian vodka, and real Mexican tequila. Every drink is crafted to be balanced, refreshing, and genuinely ready to drink straight from the signature bottle.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="pillars" id="pillars">
+  <div class="pillars-label reveal"><span>Why Black Fly</span></div>
+  <div class="pillar-grid">
+    <article class="pillar-card reveal">
+      <img class="pillar-icon" src="OUR STORY INFO.rtfd/truly-canadian.png" alt="Truly Canadian">
+      <h3 class="pillar-title">Truly Canadian</h3>
+      <p class="pillar-copy">In a global category, Black Fly remains proudly Canadian craft. Built in Ontario, made for people who want quality, flavour, and originality in every bottle.</p>
+    </article>
+    <article class="pillar-card reveal">
+      <img class="pillar-icon" src="OUR STORY INFO.rtfd/ready-to-drink.png" alt="Ready to drink">
+      <h3 class="pillar-title">Ready To Drink</h3>
+      <p class="pillar-copy">Black Fly delivers RTD exactly as it should: balanced, refreshing, and delicious right out of the bottle with a taste profile that does not lean syrupy.</p>
+    </article>
+    <article class="pillar-card reveal">
+      <img class="pillar-icon" src="OUR STORY INFO.rtfd/not-too-sweet.png" alt="Not too sweet">
+      <h3 class="pillar-title">Not Too Sweet</h3>
+      <p class="pillar-copy">With significantly less sugar than many legacy coolers, Black Fly drinks are a modern evolution of the category with cleaner, lighter sweetness.</p>
+    </article>
+    <article class="pillar-card reveal">
+      <img class="pillar-icon" src="OUR STORY INFO.rtfd/bigger-bottles.png" alt="Bigger bottles">
+      <h3 class="pillar-title">Bigger Bottles</h3>
+      <p class="pillar-copy">At 400mL, Black Fly bottles offer more volume than most competing formats and pour into two cocktail glasses with ease.</p>
+    </article>
+    <article class="pillar-card reveal">
+      <img class="pillar-icon" src="OUR STORY INFO.rtfd/unique-non-breakable-bottles.png" alt="Unique non-breakable bottles">
+      <h3 class="pillar-title">Smart Packaging</h3>
+      <p class="pillar-copy">The signature PET bottle is lightweight, resealable, highly recyclable, and designed for fast chill performance plus easy portability.</p>
+    </article>
+    <article class="pillar-card reveal">
+      <img class="pillar-icon" src="OUR STORY INFO.rtfd/convenient-and-safe.png" alt="Convenient and safe">
+      <h3 class="pillar-title">Convenient &amp; Safe</h3>
+      <p class="pillar-copy">Ideal for glass-free settings: poolside, patios, cottages, picnics, hot tubs, and any gathering where convenience matters.</p>
+    </article>
+  </div>
+</section>
+
+<section class="timeline" id="timeline">
+  <div class="timeline-grid">
+    <article class="timeline-card reveal">
+      <img src="OUR STORY INFO.rtfd/our-first-location.png" alt="Black Fly's first location in downtown London">
+      <div class="timeline-card-body">
+        <h3 class="timeline-title">Our First<br>Location.</h3>
+        <p class="timeline-copy">Black Fly launched in an historic downtown London bank building where production was visible to passersby. It was a bold first chapter and the start of a new category in Canada.</p>
+      </div>
+    </article>
+
+    <article class="timeline-card reveal">
+      <img src="OUR STORY INFO.rtfd/our-new-plant.png" alt="Black Fly production plant">
+      <div class="timeline-card-body">
+        <h3 class="timeline-title">Our Plant.<br>Next Phase.</h3>
+        <p class="timeline-copy">By year three, Black Fly moved operations to a larger state-of-the-art facility in London's industrial quarter, expanding capacity while maintaining craft focus and quality control.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="feature-callout reveal">
+  <div>
+    <h2 class="feature-title">See How Black Fly<br>Is Made.</h2>
+    <p class="feature-copy">Black Fly was selected by Food Factory for a behind-the-scenes look at how its Canadian vodka and tequila mixed drinks are produced. Watch the process and the people behind the brand.</p>
+  </div>
+  <a class="feature-link" href="https://www.youtube.com/blackflybooze" target="_blank" rel="noopener">Watch on YouTube</a>
+</section>
+
+<footer role="contentinfo">
+  <div class="footer-main">
+    <div class="footer-left">
+      <a href="../index.html">
+        <img src="../Assets/blackflylogo.png" alt="Black Fly Beverage Company" class="footer-logo-img">
+      </a>
+      <span class="footer-tagline">Canada's First Craft RTD Producer · Est. 2005</span>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="../index.html">Home</a>
+      <a href="our-story.html">Our Story</a>
+      <a href="../products.html">Our Products</a>
+      <a href="https://www.blackflybooze.com/media" target="_blank" rel="noopener">Media</a>
+      <a href="../where-to-buy.html">Where To Buy</a>
+      <a href="https://www.blackflybooze.com/testimonials" target="_blank" rel="noopener">Testimonials</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <span class="footer-copy">© 2026 Black Fly Beverage Company Inc.</span>
+  </div>
+  <div class="footer-disclaimer">
+    Please drink responsibly. Must be of legal drinking age. Available in Canada and select US states.
+  </div>
+</footer>
+
+<script>
+(function() {
+'use strict';
+
+const body = document.body;
+const navEl = document.getElementById('mainNav');
+const hamburgerEl = document.getElementById('hamburger');
+const mobileMenuEl = document.getElementById('mobileMenu');
+const navBrandEl = document.getElementById('navBrand');
+const navBrandTextEl = navBrandEl.querySelector('.nav-brand-text');
+const desktopNavTemplate = document.getElementById('desktopNavTemplate');
+
+function syncNavMode() {
+  const viewportWidth = Math.min(
+    window.innerWidth || 9999,
+    document.documentElement.clientWidth || 9999,
+    document.body.clientWidth || 9999,
+    window.visualViewport ? Math.round(window.visualViewport.width) : 9999
+  );
+  const mobile = viewportWidth <= 768;
+
+  const navLinksEl = navEl.querySelector('.nav-links');
+  const navSpacerEl = navEl.querySelector('.nav-spacer');
+
+  if (mobile) {
+    if (navLinksEl) navEl.removeChild(navLinksEl);
+    if (navSpacerEl) navEl.removeChild(navSpacerEl);
+    mobileMenuEl.classList.remove('open');
+    mobileMenuEl.style.display = 'none';
+    navBrandTextEl.hidden = true;
+    navEl.style.justifyContent = 'flex-end';
+    hamburgerEl.style.display = 'flex';
+  } else {
+    if (!navEl.querySelector('.nav-links')) {
+      const tpl = desktopNavTemplate.content.cloneNode(true);
+      navEl.insertBefore(tpl, hamburgerEl);
+    }
+    navBrandTextEl.hidden = false;
+    navEl.style.justifyContent = '';
+    hamburgerEl.style.display = '';
+    if (mobileMenuEl.classList.contains('open')) closeMobileMenu();
+  }
+}
+
+function openMobileMenu() {
+  mobileMenuEl.style.display = 'flex';
+  mobileMenuEl.classList.add('open');
+  hamburgerEl.classList.add('open');
+  hamburgerEl.setAttribute('aria-expanded', 'true');
+  hamburgerEl.setAttribute('aria-label', 'Close menu');
+  body.classList.add('mobile-menu-open');
+}
+
+window.closeMobileMenu = function() {
+  mobileMenuEl.classList.remove('open');
+  hamburgerEl.classList.remove('open');
+  hamburgerEl.setAttribute('aria-expanded', 'false');
+  hamburgerEl.setAttribute('aria-label', 'Open menu');
+  body.classList.remove('mobile-menu-open');
+  setTimeout(() => {
+    if (!mobileMenuEl.classList.contains('open')) mobileMenuEl.style.display = 'none';
+  }, 350);
+};
+
+hamburgerEl.addEventListener('click', () => {
+  mobileMenuEl.classList.contains('open') ? closeMobileMenu() : openMobileMenu();
+});
+
+hamburgerEl.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    hamburgerEl.click();
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && mobileMenuEl.classList.contains('open')) closeMobileMenu();
+});
+
+window.addEventListener('scroll', () => {
+  navBrandEl.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+window.addEventListener('resize', syncNavMode);
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const targetId = btn.dataset.target;
+    const targetEl = document.getElementById(targetId);
+    if (!targetEl) return;
+    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', syncNavMode);
+} else {
+  syncNavMode();
+}
+
+})();
+</script>
+</body>
+</html>

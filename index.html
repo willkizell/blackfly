@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en" data-slide="1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Fly Beverage Company — Canada's First Craft RTD</title>
+<meta name="description" content="Canada's first craft ready-to-drink producer. Not too sweet. Real pure juices. Gluten free, vegan & kosher. Est. 2005, London, Ontario.">
+<link rel="icon" type="image/png" href="Assets/blackflyfavicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ===========================
+   FONT
+   =========================== */
+@font-face {
+  font-family: 'Confidential';
+  src: url('Assets/Confidential.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===========================
+   CSS VARIABLES
+   =========================== */
+:root {
+  --bg: #0A0A0A;
+  --accent: #D4001A;
+  --white: #FFFFFF;
+  --off-white: #F0EDE8;
+  --grey: #A0A0A0;
+  --dark-grey: #1A1A1A;
+
+  --font-display: 'Confidential', Impact, 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+  /* Default (pre-slide) */
+  --slide-primary: #D4001A;
+  --slide-secondary: #0A0A0A;
+  --slide-accent: #FF5252;
+  --slide-secondary-rgb: 10, 10, 10;
+  --hero-pos: 56%;
+
+  --ease-main: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-slide="1"] {
+  --slide-primary: #1B6CA8;
+  --slide-secondary: #071526;
+  --slide-accent: #4FC3F7;
+  --slide-secondary-rgb: 7, 21, 38;
+  --hero-pos: 56%;
+}
+[data-slide="2"] {
+  --slide-primary: #C2185B;
+  --slide-secondary: #1A0010;
+  --slide-accent: #D946A8;
+  --slide-secondary-rgb: 26, 0, 16;
+  --hero-pos: 58%;
+}
+[data-slide="3"] {
+  --slide-primary: #E8650A;
+  --slide-secondary: #1A0800;
+  --slide-accent: #FFCC80;
+  --slide-secondary-rgb: 26, 8, 0;
+  --hero-pos: 58%;
+}
+[data-slide="4"] {
+  --slide-primary: #E91E8C;
+  --slide-secondary: #1A0010;
+  --slide-accent: #F48FB1;
+  --slide-secondary-rgb: 26, 0, 16;
+  --hero-pos: 60%;
+}
+[data-slide="5"] {
+  --slide-primary: #5DBB63;
+  --slide-secondary: #071508;
+  --slide-accent: #CCFF90;
+  --slide-secondary-rgb: 7, 21, 8;
+  --hero-pos: 62%;
+}
+[data-slide="6"] {
+  --slide-primary: #FF6F00;
+  --slide-secondary: #1A0A00;
+  --slide-accent: #FFD54F;
+  --slide-secondary-rgb: 26, 10, 0;
+  --hero-pos: 64%;
+}
+
+/* ===========================
+   RESET & BASE
+   =========================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar { display: none; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--slide-secondary);
+  color: var(--white);
+  overflow-x: hidden;
+  transition: background-color 0.8s var(--ease-main);
+  padding-top: 100px; /* announcement bar (36px) + nav (64px) */
+}
+
+body.mobile-menu-open {
+  overflow: hidden;
+}
+
+body.mobile-nav nav {
+  height: 64px;
+  padding: 0 4vw;
+  justify-content: flex-end;
+}
+
+body.mobile-nav .nav-spacer,
+body.mobile-nav .nav-links,
+body.mobile-nav .nav-links li,
+body.mobile-nav .nav-dropdown {
+  display: none !important;
+}
+
+body.mobile-nav .nav-hamburger {
+  display: flex !important;
+  margin-left: auto;
+}
+
+body.mobile-nav .nav-brand,
+body.mobile-nav .nav-brand.scrolled {
+  position: fixed !important;
+  top: 42px !important;
+  left: 4vw !important;
+  z-index: 1100 !important;
+  transition: none !important;
+}
+
+body.mobile-nav .nav-brand .nav-brand-logo img,
+body.mobile-nav .nav-brand.scrolled .nav-brand-logo img {
+  height: 52px !important;
+  transition: none !important;
+}
+
+body.mobile-nav .nav-brand .nav-brand-text,
+body.mobile-nav .nav-brand.scrolled .nav-brand-text {
+  display: none !important;
+}
+
+body.mobile-nav .mobile-menu {
+  top: 100px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ===========================
+   ANNOUNCEMENT BAR
+   =========================== */
+.announce-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  background: var(--slide-primary);
+  z-index: 1000;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.6s var(--ease-main);
+}
+
+/* clip only the marquee text, not the whole bar */
+.announce-track-wrap {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.announce-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.announce-track span {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.20em;
+  color: rgba(255,255,255,0.95);
+  padding-right: 0;
+  display: block;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ===========================
+   NAV
+   =========================== */
+nav {
+  position: fixed;
+  top: 36px;
+  left: 0;
+  right: 0;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 4vw;
+  z-index: 1050;
+  border-bottom: none;
+  background: rgba(0,0,0,0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  overflow: visible;
+}
+
+nav::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  right: 0;
+  height: 14px;
+  pointer-events: none;
+  z-index: 901;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 14' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L0,8 L6,7 L13,9 L19,6 L28,9 L34,7 L43,10 L51,8 L57,10 L66,7 L72,9 L81,6 L89,9 L97,8 L103,10 L114,7 L120,9 L129,8 L137,10 L143,7 L152,9 L158,8 L169,10 L175,7 L183,9 L192,8 L198,11 L207,8 L216,9 L222,7 L231,10 L239,8 L248,9 L254,7 L263,10 L271,8 L277,9 L286,7 L295,10 L301,8 L310,9 L318,7 L327,10 L333,8 L342,9 L351,7 L357,10 L366,8 L374,9 L380,7 L389,10 L397,8 L406,9 L412,11 L421,8 L429,9 L438,7 L444,10 L453,8 L461,9 L470,7 L476,10 L485,8 L493,9 L502,7 L508,10 L517,8 L525,9 L534,7 L540,10 L549,8 L558,9 L564,7 L573,10 L581,8 L590,9 L596,11 L605,8 L613,9 L622,7 L628,10 L637,8 L645,9 L654,7 L660,10 L669,8 L677,9 L686,7 L694,10 L700,8 L709,9 L718,7 L724,10 L733,8 L741,9 L750,7 L756,10 L765,8 L773,9 L782,7 L788,11 L797,8 L805,9 L814,7 L820,10 L829,8 L837,9 L846,7 L854,10 L860,8 L869,9 L878,7 L884,10 L893,8 L901,9 L910,7 L916,10 L925,8 L933,9 L942,7 L948,10 L957,8 L965,9 L974,11 L980,8 L989,9 L998,7 L1004,10 L1013,8 L1021,9 L1030,7 L1036,10 L1045,8 L1053,9 L1062,7 L1070,10 L1076,8 L1085,9 L1094,7 L1100,10 L1109,8 L1117,9 L1126,7 L1132,10 L1141,8 L1149,9 L1158,7 L1166,10 L1172,8 L1181,9 L1190,11 L1196,8 L1205,9 L1214,7 L1220,10 L1229,8 L1237,9 L1246,7 L1252,10 L1261,8 L1269,9 L1278,7 L1286,10 L1292,8 L1301,9 L1310,7 L1316,10 L1325,8 L1333,9 L1342,7 L1350,10 L1356,8 L1365,9 L1374,7 L1380,10 L1389,8 L1397,9 L1406,7 L1414,9 L1421,8 L1430,10 L1436,8 L1440,9 L1440,0 Z' fill='rgba(0,0,0,0.97)'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* nav brand block — logo bleeds up into announcement bar */
+.nav-brand {
+  position: fixed;
+  top: 10px;
+  left: 5.5vw;
+  z-index: 1200;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.nav-brand-logo {
+  display: block;
+  flex-shrink: 0;
+  pointer-events: all;
+}
+
+.nav-brand-logo img {
+  height: 210px;
+  width: auto;
+  display: block;
+  transition: height 0.45s var(--ease-main);
+}
+
+.nav-brand-text {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-left: -20px;
+  margin-bottom: 48px;
+  line-height: 1.1;
+  gap: 0;
+  pointer-events: none;
+}
+
+.nav-brand-text span {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--slide-accent);
+  transition: color 0.6s var(--ease-main), opacity 0.35s ease, font-size 0.45s var(--ease-main);
+  white-space: nowrap;
+}
+
+/* Scrolled state — logo shrinks into nav bar */
+.nav-brand {
+  transition: top 0.45s var(--ease-main), left 0.45s var(--ease-main);
+}
+
+.nav-brand.scrolled {
+  top: 25px;
+  left: 4vw;
+}
+
+.nav-brand.scrolled .nav-brand-logo img {
+  height: 80px;
+  transition: height 0.45s var(--ease-main);
+}
+
+.nav-brand.scrolled .nav-brand-text {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.nav-links {
+  display: none;
+  gap: 4px;
+  list-style: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-spacer {
+  display: none;
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.nav-links li {
+  flex: 0 0 auto;
+  position: relative;
+}
+
+/* Dropdown */
+.nav-links li.has-dropdown > a::after {
+  content: ' ▾';
+  font-size: 9px;
+  opacity: 0.6;
+  vertical-align: middle;
+}
+
+.nav-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 200px;
+  background: rgba(0,0,0,0.97);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-top: 2px solid var(--slide-primary);
+  padding: 6px 0;
+  z-index: 999;
+  backdrop-filter: blur(20px);
+  transition: border-color 0.6s ease;
+}
+
+.nav-links li.has-dropdown:hover .nav-dropdown {
+  display: block;
+}
+
+.nav-dropdown a {
+  display: block !important;
+  font-family: 'Oswald', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.10em !important;
+  color: rgba(255,255,255,0.7) !important;
+  padding: 10px 20px !important;
+  background: transparent !important;
+  white-space: nowrap;
+  transition: color 0.2s ease, background 0.2s ease !important;
+}
+
+.nav-dropdown a:hover {
+  color: #fff !important;
+  background: var(--slide-primary) !important;
+  padding-left: 26px !important;
+}
+
+nav .nav-links a {
+  display: inline-block;
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #fff !important;
+  padding: 8px 12px;
+  background: transparent !important;
+  position: relative;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.22s ease, background-color 0.22s ease;
+}
+nav .nav-links a:hover {
+  color: #fff !important;
+  background: var(--slide-primary) !important;
+  transition: color 0.22s ease, background-color 0.22s ease;
+}
+
+
+.nav-hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  padding: 10px;
+  z-index: 1300;
+  margin-left: auto;
+}
+.nav-hamburger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: white;
+  transition: all 0.3s ease;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+/* Mobile full-screen menu */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 100px;
+  right: 0;
+  bottom: 0;
+  width: min(84vw, 360px);
+  padding: 28px 22px 36px;
+  background: rgba(0,0,0,0.97);
+  border-left: 1px solid rgba(255,255,255,0.08);
+  box-shadow: -24px 0 80px rgba(0,0,0,0.45), 0 0 0 100vmax rgba(0,0,0,0.48);
+  z-index: 1025;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(100%);
+  transition: opacity 0.3s ease, transform 0.35s var(--ease-main);
+  overflow-y: auto;
+}
+.mobile-menu.open {
+  display: flex;
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(0);
+}
+.mobile-menu a {
+  width: 100%;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+.mobile-menu a:hover {
+  color: var(--slide-accent);
+  padding-left: 8px;
+}
+
+@media (min-width: 769px) {
+  nav,
+  nav#mainNav {
+    justify-content: space-between;
+  }
+
+  .nav-brand-text {
+    display: flex;
+  }
+
+  .nav-spacer {
+    display: block;
+  }
+
+  .nav-links {
+    display: flex !important;
+  }
+
+  .nav-hamburger {
+    display: none !important;
+    position: static !important;
+  }
+}
+
+/* ===========================
+   HERO
+   =========================== */
+.hero {
+  position: relative;
+  height: calc(100vh - 100px);
+  min-height: 560px;
+  overflow: hidden;
+}
+
+/* --- Background Image Stack --- */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% center; /* default — overridden per slide below */
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  will-change: opacity, transform;
+}
+
+/* Per-slide image positioning — tune these independently */
+.hero-img[data-slide-img="1"] { object-position: 70% center; }  /* Blue Lagoon */
+.hero-img[data-slide-img="2"] { object-position: 85% center; }  /* King */
+.hero-img[data-slide-img="3"] { object-position: 60% center; }  /* Max Orange */
+.hero-img[data-slide-img="4"] { object-position: 95% center; }  /* Miami Vice */
+.hero-img[data-slide-img="5"] { object-position: 85% center; }  /* Tequila Margarita */
+.hero-img[data-slide-img="6"] { object-position: 70% center; }  /* Tequila Sunrise */
+
+.hero-img.active {
+  opacity: 1;
+  transform: scale(1.0);
+  transition: opacity 1.2s var(--ease-main), transform 1.2s var(--ease-main);
+}
+
+.hero-img.outgoing {
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+/* --- Gradient Overlay --- */
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.88) 0%,
+    rgba(0,0,0,0.65) 30%,
+    rgba(0,0,0,0.25) 58%,
+    rgba(0,0,0,0.0) 78%
+  );
+}
+
+/* --- Grain Texture --- */
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0.045;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* --- Hero Content (Left) --- */
+.hero-content {
+  position: absolute;
+  left: 8vw;
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 580px;
+  z-index: 10;
+}
+
+.hero-eyebrow {
+  margin-bottom: 18px;
+}
+
+.eyebrow-static {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.30em;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 6px;
+}
+
+.eyebrow-dynamic {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--slide-accent);
+  transition: color 0.6s var(--ease-main), opacity 0.4s ease, transform 0.5s var(--ease-main);
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 7vw, 100px);
+  line-height: 0.92;
+  color: white;
+  letter-spacing: 0.01em;
+  margin-bottom: 28px;
+  display: block;
+  text-shadow: 4px 5px 0 rgba(0,0,0,0.8);
+}
+
+/* Word animation */
+.word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  margin-right: 0.12em;
+  line-height: 1;
+}
+.word-inner {
+  display: inline-block;
+  transform: translateY(105%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.word-inner.in {
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 0.65s var(--ease-main), opacity 0.5s ease;
+}
+
+.hero-sub {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.72);
+  max-width: 440px;
+  line-height: 1.68;
+  margin-bottom: 36px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.hero-sub.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.hero-ctas.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.btn-primary {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: white;
+  background: var(--slide-primary);
+  padding: 14px 32px;
+  border-radius: 0;
+  display: inline-block;
+  transition: background-color 0.6s var(--ease-main), filter 0.2s ease;
+  white-space: nowrap;
+}
+.btn-primary:hover { filter: brightness(1.15); }
+
+.btn-secondary {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: white;
+  background: transparent;
+  padding: 14px 32px;
+  border-radius: 0;
+  border: 1px solid rgba(255,255,255,0.4);
+  display: inline-block;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  white-space: nowrap;
+}
+.btn-secondary:hover {
+  border-color: rgba(255,255,255,0.75);
+  background: rgba(255,255,255,0.06);
+}
+
+.trust-badges {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.trust-badges.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: rgba(255,255,255,0.45);
+  white-space: nowrap;
+}
+.badge svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+
+/* --- Slide Nav (bottom left) --- */
+.slide-nav {
+  position: absolute;
+  bottom: 48px;
+  left: 8vw;
+  z-index: 10;
+}
+
+.slide-nav-label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 14px;
+}
+
+.slide-dots {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.4s var(--ease-main);
+}
+.dot.active {
+  width: 24px;
+  background: var(--slide-accent);
+  border-color: var(--slide-accent);
+}
+
+/* --- Slide Counter (bottom right) --- */
+.slide-counter {
+  position: absolute;
+  bottom: 48px;
+  right: 8vw;
+  z-index: 10;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: rgba(255,255,255,0.32);
+  transition: opacity 0.2s ease;
+}
+
+/* --- Scroll Indicator (bottom center) --- */
+.scroll-indicator {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 0.4s ease;
+}
+
+.scroll-line {
+  width: 1.5px;
+  height: 42px;
+  background: var(--slide-accent);
+  animation: scrollPulse 2s ease-in-out infinite;
+  transition: background-color 0.6s ease;
+}
+
+@keyframes scrollPulse {
+  0%   { transform: scaleY(1) translateY(0); opacity: 0.9; }
+  50%  { transform: scaleY(0.55) translateY(6px); opacity: 0.45; }
+  100% { transform: scaleY(1) translateY(0); opacity: 0.9; }
+}
+
+.scroll-text {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  color: rgba(255,255,255,0.32);
+}
+
+/* ===========================
+   BELOW HERO — SECTION 1: MANIFESTO
+   =========================== */
+.section-manifesto {
+  background-color: var(--slide-secondary);
+  padding: 100px 8vw;
+  text-align: center;
+  transition: background-color 0.8s var(--ease-main);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-manifesto::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(var(--slide-secondary-rgb), 0) 0%, rgba(0,0,0,0.5) 100%);
+  pointer-events: none;
+}
+
+.section-eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.30em;
+  color: var(--slide-accent);
+  margin-bottom: 20px;
+  transition: color 0.6s ease;
+}
+
+.section-headline {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 7vw, 96px);
+  line-height: 0.92;
+  color: white;
+  letter-spacing: 0.01em;
+  margin-bottom: 28px;
+}
+
+.section-body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.62);
+  max-width: 680px;
+  margin: 0 auto 64px;
+  line-height: 1.78;
+}
+
+.stats-row {
+  display: flex;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  margin-top: 16px;
+}
+
+.stat-card {
+  flex: 1;
+  padding: 44px 24px;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  text-align: center;
+}
+.stat-card:last-child { border-right: none; }
+
+.stat-number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 58px;
+  color: white;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.stat-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.42);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+/* ===========================
+   SECTION 2: PRODUCT LINEUP
+   =========================== */
+.section-products {
+  padding: 80px 8vw;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  background-color: var(--slide-secondary);
+  transition: background-color 0.8s var(--ease-main);
+  box-shadow: inset 0 0 0 9999px rgba(0,0,0,0.38);
+}
+
+.section-headline-sm {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 5.5vw, 80px);
+  line-height: 0.92;
+  color: white;
+  letter-spacing: 0.01em;
+  margin-top: 12px;
+}
+
+.product-pills {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  border: 1px solid var(--slide-primary);
+  margin-bottom: -1px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.3s ease, border-color 0.6s var(--ease-main);
+  min-height: 44px;
+}
+
+.product-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--slide-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s var(--ease-main), background-color 0.6s var(--ease-main);
+  z-index: 0;
+}
+
+.product-pill:hover::before { transform: scaleX(1); }
+.product-pill span { position: relative; z-index: 1; }
+
+/* ===========================
+   SECTION 3: WHERE TO BUY
+   =========================== */
+.section-wtb {
+  background: #000;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 80px 8vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.section-headline-wtb {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.5vw, 64px);
+  line-height: 0.92;
+  color: white;
+  letter-spacing: 0.01em;
+  margin: 12px 0 20px;
+}
+
+.section-sub {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.52);
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.social-links { display: flex; flex-direction: column; }
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: white;
+  transition: color 0.2s ease;
+  min-height: 44px;
+}
+.social-link:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+.social-link:hover { color: var(--slide-accent); }
+
+.social-location {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  color: rgba(255,255,255,0.22);
+  margin-top: 28px;
+}
+
+/* ===========================
+   FOOTER
+   =========================== */
+footer {
+  background: #000;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 48px 8vw 32px;
+}
+
+.footer-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  gap: 24px;
+}
+
+.footer-left { display: flex; flex-direction: column; gap: 8px; }
+
+.footer-logo-img { height: 36px; width: auto; }
+
+.footer-tagline {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.28);
+}
+
+.footer-links {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.footer-links a {
+  font-family: 'Oswald', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  color: #ffffff;
+  padding: 5px 8px;
+  transition: color 0.22s ease, background-color 0.22s ease;
+}
+.footer-links a:hover {
+  color: #ffffff;
+  background: var(--slide-primary);
+}
+
+.footer-copy {
+  font-family: var(--font-body);
+  font-size: 10px;
+  color: rgba(255,255,255,0.18);
+  white-space: nowrap;
+}
+
+.footer-disclaimer {
+  border-top: 1px solid rgba(255,255,255,0.04);
+  padding-top: 20px;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 10px;
+  color: rgba(255,255,255,0.18);
+  letter-spacing: 0.06em;
+}
+
+/* ===========================
+   REVEAL ANIMATIONS
+   =========================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s var(--ease-main),
+              transform 0.9s var(--ease-main);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===========================
+   MOBILE
+   =========================== */
+@media (max-width: 768px) {
+  #mainNav a,
+  #mainNav .nav-links,
+  #mainNav .nav-links * {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  #mainNav #hamburger {
+    display: flex !important;
+    visibility: visible !important;
+  }
+  #mainNav #hamburger span {
+    display: block !important;
+    visibility: visible !important;
+  }
+  .mobile-menu:not(.open) {
+    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateX(100%) !important;
+  }
+  .mobile-menu.open {
+    display: flex !important;
+  }
+  .footer-links {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Mobile header: logo left, hamburger right */
+  nav,
+  nav#mainNav {
+    height: 64px;
+    padding: 0 4vw;
+    justify-content: flex-end !important;
+  }
+  nav#mainNav::after {
+    display: none !important;
+  }
+  nav#mainNav > .nav-spacer {
+    display: none !important;
+  }
+  nav#mainNav > ul.nav-links {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    left: -9999px !important;
+    top: auto !important;
+  }
+  nav#mainNav > ul.nav-links > li,
+  nav#mainNav > ul.nav-links > li > a,
+  nav#mainNav > ul.nav-links .nav-dropdown,
+  nav#mainNav > ul.nav-links .nav-dropdown a {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  #hamburger.nav-hamburger {
+    display: flex !important;
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    margin: 0 !important;
+    z-index: 1400 !important;
+  }
+
+  /* Brand collapses to logo only */
+  .nav-brand,
+  .nav-brand.scrolled {
+    position: fixed !important;
+    top: 42px !important;
+    left: 4vw !important;
+    z-index: 1100 !important;
+    transition: none !important;
+  }
+  .nav-brand .nav-brand-logo img,
+  .nav-brand.scrolled .nav-brand-logo img {
+    height: 52px !important;
+    transition: none !important;
+  }
+  .nav-brand .nav-brand-text,
+  .nav-brand.scrolled .nav-brand-text {
+    display: none !important;
+  }
+
+  /* Hero */
+  .hero-content {
+    left: 5vw;
+    right: 5vw;
+    max-width: none;
+    top: 52%;
+    padding-top: 80px;
+  }
+  .hero-headline { font-size: clamp(48px, 14vw, 72px); }
+  .hero-sub { max-width: none; font-size: 16px; }
+  .hero-ctas { flex-direction: column; gap: 10px; }
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    text-align: center;
+    padding: 16px 24px;
+  }
+  .trust-badges {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .badge { flex-direction: column; gap: 5px; font-size: 9px; }
+
+  .slide-nav {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 80px;
+    text-align: center;
+  }
+  .slide-dots { justify-content: center; }
+  .slide-counter { display: none; }
+  .scroll-indicator { display: none; }
+
+  /* Sections */
+  .section-manifesto { padding: 64px 5vw; }
+  .stats-row { flex-direction: column; }
+  .stat-card { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); padding: 32px 16px; }
+  .stat-card:last-child { border-bottom: none; }
+
+  .section-products {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 64px 5vw;
+  }
+  .section-wtb {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding: 64px 5vw;
+  }
+
+  /* Footer */
+  .footer-main { flex-direction: column; text-align: center; }
+  .footer-links { gap: 16px; }
+  .footer-copy { white-space: normal; text-align: center; }
+
+  /* Announce bar */
+  .announce-bar span { font-size: 9px; letter-spacing: 0.14em; }
+  .hero-img { object-position: 58% center; }
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .hero-content { max-width: 500px; }
+  nav {
+    grid-template-columns: auto 1fr auto;
+    column-gap: 14px;
+    padding: 0 4vw;
+  }
+  .nav-links { gap: 18px; }
+  .nav-links a { font-size: 13px; }
+  .nav-cta { padding: 10px 14px; font-size: 10px; }
+}
+
+</style>
+</head>
+
+<body data-slide="1">
+
+<!-- ===== ANNOUNCEMENT BAR ===== -->
+<div class="announce-bar" aria-hidden="true">
+  <div class="announce-track-wrap">
+  <div class="announce-track">
+    <span>NOT TOO SWEET &nbsp;·&nbsp; REAL PURE JUICES &nbsp;·&nbsp; CANADIAN CRAFT &nbsp;·&nbsp; GLUTEN FREE &nbsp;·&nbsp; VEGAN &nbsp;·&nbsp; KOSHER &nbsp;·&nbsp; FIND YOUR FLAVOUR &nbsp;·&nbsp; ONTARIO'S FIRST MICRO-DISTILLERY &nbsp;·&nbsp; EST. 2005 &nbsp;·&nbsp; NOT TOO SWEET &nbsp;·&nbsp; REAL PURE JUICES &nbsp;·&nbsp; CANADIAN CRAFT &nbsp;·&nbsp; GLUTEN FREE &nbsp;·&nbsp; VEGAN &nbsp;·&nbsp; KOSHER &nbsp;·&nbsp; FIND YOUR FLAVOUR &nbsp;·&nbsp; ONTARIO'S FIRST MICRO-DISTILLERY &nbsp;·&nbsp; EST. 2005 &nbsp;·&nbsp; NOT TOO SWEET &nbsp;·&nbsp; REAL PURE JUICES &nbsp;·&nbsp; CANADIAN CRAFT &nbsp;·&nbsp; GLUTEN FREE &nbsp;·&nbsp; VEGAN &nbsp;·&nbsp; KOSHER &nbsp;·&nbsp; FIND YOUR FLAVOUR &nbsp;·&nbsp; ONTARIO'S FIRST MICRO-DISTILLERY &nbsp;·&nbsp; EST. 2005 &nbsp;·&nbsp; NOT TOO SWEET &nbsp;·&nbsp; REAL PURE JUICES &nbsp;·&nbsp; CANADIAN CRAFT &nbsp;·&nbsp; GLUTEN FREE &nbsp;·&nbsp; VEGAN &nbsp;·&nbsp; KOSHER &nbsp;·&nbsp; FIND YOUR FLAVOUR &nbsp;·&nbsp; ONTARIO'S FIRST MICRO-DISTILLERY &nbsp;·&nbsp; EST. 2005 &nbsp;·&nbsp;</span>
+  </div>
+  </div>
+</div>
+
+<!-- ===== NAV BRAND (outside nav to escape backdrop-filter stacking context) ===== -->
+<div class="nav-brand">
+  <a href="https://www.blackflybooze.com/" target="_blank" rel="noopener" class="nav-brand-logo">
+    <img src="Assets/BlackFlyNeutralLogo.png" alt="Black Fly Beverage Company">
+  </a>
+  <div class="nav-brand-text" hidden>
+    <span>Spirit</span>
+    <span>Beverages</span>
+  </div>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav id="mainNav">
+  <div class="nav-hamburger" id="hamburger" role="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" tabindex="0">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<template id="desktopNavTemplate">
+  <div class="nav-spacer" aria-hidden="true"></div>
+  <ul class="nav-links" role="list">
+    <li><a href="https://www.blackflybooze.com/" target="_blank" rel="noopener">Home</a></li>
+    <li class="has-dropdown">
+      <a href="OUR STORY/our-story.html">Our Story</a>
+      <div class="nav-dropdown">
+        <a href="OUR STORY/our-story.html">Our Story</a>
+        <a href="https://www.blackflybooze.com/our-team" target="_blank" rel="noopener">Our Team</a>
+        <a href="https://www.blackflybooze.com/canadian" target="_blank" rel="noopener">Canadian</a>
+        <a href="https://www.blackflybooze.com/green-initiatives" target="_blank" rel="noopener">Green Initiatives</a>
+        <a href="https://www.blackflybooze.com/our-plant" target="_blank" rel="noopener">Our Plant</a>
+      </div>
+    </li>
+    <li><a href="products.html">Our Products</a></li>
+    <li><a href="https://www.blackflybooze.com/media" target="_blank" rel="noopener">Media</a></li>
+    <li><a href="where-to-buy.html">Where To Buy</a></li>
+    <li><a href="https://www.blackflybooze.com/testimonials" target="_blank" rel="noopener">Testimonials</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</template>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation" style="display:none;">
+  <a href="https://www.blackflybooze.com/" target="_blank" rel="noopener" onclick="closeMobileMenu()">Home</a>
+  <a href="OUR STORY/our-story.html" onclick="closeMobileMenu()">Our Story</a>
+  <a href="products.html" onclick="closeMobileMenu()">Our Products</a>
+  <a href="https://www.blackflybooze.com/media" target="_blank" rel="noopener" onclick="closeMobileMenu()">Media</a>
+  <a href="where-to-buy.html" onclick="closeMobileMenu()">Where To Buy</a>
+  <a href="https://www.blackflybooze.com/testimonials" target="_blank" rel="noopener" onclick="closeMobileMenu()">Testimonials</a>
+  <a href="contact.html" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero" role="banner">
+
+  <!-- Background image stack -->
+  <div class="hero-bg" aria-hidden="true">
+    <img class="hero-img" src="Assets/RevisedHeroImages/bluelagoon-banner.png"      alt="" data-slide-img="1">
+    <img class="hero-img" src="Assets/RevisedHeroImages/king banner.png"            alt="" data-slide-img="2">
+    <img class="hero-img" src="Assets/RevisedHeroImages/max orange banner.png"      alt="" data-slide-img="3">
+    <img class="hero-img" src="Assets/RevisedHeroImages/miami vice.png"             alt="" data-slide-img="4">
+    <img class="hero-img" src="Assets/RevisedHeroImages/slide-teq-marg.png"        alt="" data-slide-img="5">
+    <img class="hero-img" src="Assets/RevisedHeroImages/tequilasunrise-banner.png" alt="" data-slide-img="6">
+  </div>
+
+  <!-- Gradient overlay -->
+  <div class="hero-gradient" id="heroGradient" aria-hidden="true"></div>
+
+  <!-- Grain texture -->
+  <div class="hero-grain" aria-hidden="true"></div>
+
+  <!-- Hero content -->
+  <div class="hero-content" id="heroContent">
+    <div class="hero-eyebrow" id="heroEyebrow">
+      <span class="eyebrow-static">// Black Fly Beverages</span>
+      <span class="eyebrow-dynamic" id="eyebrowDynamic">VODKA SERIES · NOT TOO SWEET</span>
+    </div>
+    <h1 class="hero-headline" id="heroHeadline"></h1>
+    <p class="hero-sub" id="heroSub"></p>
+    <div class="hero-ctas" id="heroCtas">
+      <a href="products.html" class="btn-secondary">View All Products</a>
+      <a href="where-to-buy.html" class="btn-primary">Find BlackFly's Near You--&gt;</a>
+    </div>
+    <div class="trust-badges" id="trustBadges">
+      <div class="badge">
+        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 1.5C6.5 4 3 5.5 3 5.5S3.5 13 8 14.5C12.5 13 13 5.5 13 5.5S9.5 4 8 1.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M8 1.5V14.5" stroke="currentColor" stroke-width="0.8" stroke-dasharray="1.5 1.5"/>
+        </svg>
+        Canadian Craft
+      </div>
+      <div class="badge">
+        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2.5 8.5L6 12L13.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Gluten Free
+      </div>
+      <div class="badge">
+        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 2C6 4.5 3 6.5 3 9.5a5 5 0 0010 0C13 6.5 10 4.5 8 2Z" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M8 6.5V12M6 9.5C6.5 8 8 7.5 8 7.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+        Real Pure Juices
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide navigation -->
+  <div class="slide-nav" role="navigation" aria-label="Product slides">
+    <div class="slide-nav-label" aria-hidden="true">Find Your Flavour</div>
+    <div class="slide-dots" id="slideDots" role="tablist">
+      <button class="dot active" data-dot="1" role="tab" aria-label="Blue Lagoon" aria-selected="true"></button>
+      <button class="dot" data-dot="2" role="tab" aria-label="King Can" aria-selected="false"></button>
+      <button class="dot" data-dot="3" role="tab" aria-label="Max Orange" aria-selected="false"></button>
+      <button class="dot" data-dot="4" role="tab" aria-label="Miami Vice" aria-selected="false"></button>
+      <button class="dot" data-dot="5" role="tab" aria-label="Tequila Margarita" aria-selected="false"></button>
+      <button class="dot" data-dot="6" role="tab" aria-label="Tequila Sunrise" aria-selected="false"></button>
+    </div>
+  </div>
+
+  <!-- Slide counter -->
+  <div class="slide-counter" id="slideCounter" aria-live="polite" aria-atomic="true">01 / 06</div>
+
+
+</section>
+
+<!-- ===== SECTION 1: MANIFESTO ===== -->
+<section class="section-manifesto" aria-labelledby="manifestoHeading">
+  <span class="section-eyebrow reveal">// The Black Fly Difference</span>
+  <h2 class="section-headline reveal" id="manifestoHeading" style="transition-delay:0.1s">NOT TOO SWEET.</h2>
+  <p class="section-body reveal" style="transition-delay:0.2s">
+    Black Fly pioneered the NOT TOO SWEET category in 2005. Real pure juices. Real Canadian vodka, rum, whisky &amp; genuine Mexican tequila. No high fructose corn syrup. Gluten free, vegan &amp; kosher. Up to 60% less sweet than leading brands.
+  </p>
+  <div class="stats-row reveal" style="transition-delay:0.3s">
+    <div class="stat-card">
+      <span class="stat-number" data-target="60" data-suffix="%" id="stat1">0%</span>
+      <span class="stat-label">Less Sweet Than Competitors</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number" data-target="400" data-suffix="ML" id="stat2">0ML</span>
+      <span class="stat-label">15% Bigger Than Standard</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number" data-target="2005" data-suffix="" id="stat3">0</span>
+      <span class="stat-label">Pioneering The Category</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 2: PRODUCT LINEUP ===== -->
+<section class="section-products" aria-labelledby="productsHeading">
+  <div>
+    <span class="section-eyebrow reveal">// Our Products</span>
+    <h2 class="section-headline-sm reveal" id="productsHeading" style="transition-delay:0.1s">FIND YOUR<br>FLAVOUR.</h2>
+  </div>
+  <div class="product-pills reveal" style="transition-delay:0.15s">
+    <a href="products.html" class="product-pill">
+      <span>Vodka Series</span><span>→</span>
+    </a>
+    <a href="products.html" class="product-pill">
+      <span>Tequila Series</span><span>→</span>
+    </a>
+    <a href="products.html" class="product-pill">
+      <span>MAXX Series</span><span>→</span>
+    </a>
+  </div>
+</section>
+
+<!-- ===== SECTION 3: WHERE TO BUY ===== -->
+<section class="section-wtb" aria-labelledby="wtbHeading">
+  <div>
+    <span class="section-eyebrow reveal">// Available Across Canada &amp; the US</span>
+    <h2 class="section-headline-wtb reveal" id="wtbHeading" style="transition-delay:0.1s">IT'S ALWAYS<br>BLACK FLY SEASON.</h2>
+    <p class="section-sub reveal" style="transition-delay:0.2s">
+      Available in 10 Canadian provinces and 11 US states. Find your nearest store and get Black Fly cold today.
+    </p>
+    <a href="where-to-buy.html" class="btn-primary reveal" style="transition-delay:0.3s; display:inline-block">
+      Find A Store Near You
+    </a>
+  </div>
+  <div>
+    <div class="social-links reveal" style="transition-delay:0.1s">
+      <a href="https://www.instagram.com/blackflybooze/" target="_blank" rel="noopener" class="social-link">
+        <span>Instagram @BlackFlyBooze</span><span>→</span>
+      </a>
+      <a href="https://www.facebook.com/BlackFlyBooze" target="_blank" rel="noopener" class="social-link">
+        <span>Facebook /BlackFlyBooze</span><span>→</span>
+      </a>
+      <a href="https://x.com/BlackFlyBooze" target="_blank" rel="noopener" class="social-link">
+        <span>Twitter @BlackFlyBooze</span><span>→</span>
+      </a>
+    </div>
+    <p class="social-location reveal" style="transition-delay:0.25s">Est. 2005 · London, Ontario · Canada</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer role="contentinfo">
+  <div class="footer-main">
+    <div class="footer-left">
+      <a href="https://www.blackflybooze.com/" target="_blank" rel="noopener">
+        <img src="Assets/blackflylogo.png" alt="Black Fly Beverage Company" class="footer-logo-img">
+      </a>
+      <span class="footer-tagline">Canada's First Craft RTD Producer · Est. 2005</span>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="https://www.blackflybooze.com/" target="_blank" rel="noopener">Home</a>
+      <a href="OUR STORY/our-story.html">Our Story</a>
+      <a href="products.html">Our Products</a>
+      <a href="https://www.blackflybooze.com/media" target="_blank" rel="noopener">Media</a>
+      <a href="where-to-buy.html">Where To Buy</a>
+      <a href="https://www.blackflybooze.com/testimonials" target="_blank" rel="noopener">Testimonials</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <span class="footer-copy">© 2026 Black Fly Beverage Company Inc.</span>
+  </div>
+  <div class="footer-disclaimer">
+    Please drink responsibly. Must be of legal drinking age. Available in Canada and select US states.
+  </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+(function() {
+'use strict';
+
+/* ─── SLIDE DATA ─────────────────────────────────────── */
+const SLIDES = [
+  {
+    id: 1,
+    category: 'VODKA SERIES · NOT TOO SWEET',
+    headline: 'FIND YOUR WAVE',
+    colorWords: [2], /* WAVE */
+    sub: 'Real pure juices & smooth Canadian vodka. Light, refreshing and not too sweet.',
+    gradientRgb: '7, 21, 38',
+  },
+  {
+    id: 2,
+    category: 'MAXX SERIES · KING CAN',
+    headline: 'GO BIG. GO BOLD.',
+    colorWords: [1, 3], /* BIG. BOLD. */
+    sub: 'Now in 710ML king cans. 7% vodka. Two incredible flavours. Celebrating 20 years of Black Fly.',
+    gradientRgb: '7, 21, 16',
+  },
+  {
+    id: 3,
+    category: 'VODKA SERIES · ORANGE BURST',
+    headline: 'BURST WITH FLAVOUR',
+    colorWords: [0], /* BURST */
+    sub: 'A burst of real orange juice and 7% smooth Canadian vodka. Refreshing. Bold. Unforgettable.',
+    gradientRgb: '26, 8, 0',
+  },
+  {
+    id: 4,
+    category: "VODKA SERIES · FREEZE N' SQUEEZE",
+    headline: 'TASTE THE TROPICS',
+    colorWords: [2], /* TROPICS */
+    sub: "Strawberry daiquiri meets piña colada. Freeze N' Squeeze. The flavour of the 80s.",
+    gradientRgb: '26, 0, 16',
+  },
+  {
+    id: 5,
+    category: 'TEQUILA SERIES · MARGARITA',
+    headline: 'REAL. FRESH. BOLD.',
+    colorWords: [1], /* FRESH. */
+    sub: 'Bar-quality tequila margarita with genuine Mexican tequila and real lime juice.',
+    gradientRgb: '7, 21, 8',
+  },
+  {
+    id: 6,
+    category: 'TEQUILA SERIES · SUNRISE',
+    headline: 'CHASE THE SUNRISE',
+    colorWords: [2], /* SUNRISE */
+    sub: 'Real orange and pomegranate juices blended with genuine Mexican tequila.',
+    gradientRgb: '26, 10, 0',
+  },
+];
+const TOTAL = SLIDES.length;
+
+/* ─── STATE ──────────────────────────────────────────── */
+let current = 1;
+let busy = false;
+let autoTimer = null;
+const isMobile = window.matchMedia('(max-width: 768px)').matches;
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ─── ELEMENTS ───────────────────────────────────────── */
+const body           = document.body;
+const html           = document.documentElement;
+const heroEl         = document.getElementById('hero');
+const headline       = document.getElementById('heroHeadline');
+const eyebrowDyn     = document.getElementById('eyebrowDynamic');
+const subEl          = document.getElementById('heroSub');
+const ctasEl         = document.getElementById('heroCtas');
+const badgesEl       = document.getElementById('trustBadges');
+const counterEl      = document.getElementById('slideCounter');
+const scrollIndEl    = document.getElementById('scrollIndicator');
+const gradientEl     = document.getElementById('heroGradient');
+const navEl          = document.getElementById('mainNav');
+const hamburgerEl    = document.getElementById('hamburger');
+const mobileMenuEl   = document.getElementById('mobileMenu');
+const desktopNavTemplate = document.getElementById('desktopNavTemplate');
+const navBrandTextEl = document.querySelector('.nav-brand-text');
+const bgImgs         = document.querySelectorAll('.hero-img');
+const dots           = document.querySelectorAll('.dot');
+
+function syncNavMode() {
+  const widths = [
+    window.innerWidth || Number.MAX_SAFE_INTEGER,
+    document.documentElement ? document.documentElement.clientWidth : Number.MAX_SAFE_INTEGER,
+    document.body ? document.body.clientWidth : Number.MAX_SAFE_INTEGER,
+    window.visualViewport ? Math.round(window.visualViewport.width) : Number.MAX_SAFE_INTEGER
+  ];
+  const viewportWidth = Math.min(...widths);
+  const mobile = viewportWidth <= 1200 || window.matchMedia('(max-width: 768px)').matches;
+  body.classList.toggle('mobile-nav', mobile);
+  let navLinksEl = navEl.querySelector('.nav-links');
+  let navSpacerEl = navEl.querySelector('.nav-spacer');
+
+  if (mobile) {
+    if (navLinksEl) navEl.removeChild(navLinksEl);
+    if (navSpacerEl) navEl.removeChild(navSpacerEl);
+    mobileMenuEl.classList.remove('open');
+    mobileMenuEl.style.display = 'none';
+    navBrandTextEl.hidden = true;
+    navEl.style.justifyContent = 'flex-end';
+    hamburgerEl.style.display = 'flex';
+    navBrandTextEl.style.display = 'none';
+    mobileMenuEl.style.top = '100px';
+  } else {
+    if (!navSpacerEl || !navLinksEl) {
+      const templateContent = desktopNavTemplate.content.cloneNode(true);
+      navEl.insertBefore(templateContent, hamburgerEl);
+      navLinksEl = navEl.querySelector('.nav-links');
+      navSpacerEl = navEl.querySelector('.nav-spacer');
+    }
+    navBrandTextEl.hidden = false;
+    navEl.style.justifyContent = '';
+    hamburgerEl.style.display = '';
+    navBrandTextEl.style.display = '';
+    mobileMenuEl.style.top = '';
+    if (mobileMenuEl.classList.contains('open')) closeMobileMenu();
+  }
+}
+
+/* ─── WORD SPLIT HEADLINE ────────────────────────────── */
+function buildHeadline(text, colorWords) {
+  headline.innerHTML = '';
+  text.split(' ').forEach((word, i) => {
+    const wrap  = document.createElement('span');
+    wrap.className = 'word-wrap';
+    const inner = document.createElement('span');
+    inner.className = 'word-inner';
+    inner.textContent = word;
+    if (colorWords && colorWords.includes(i)) {
+      inner.style.color = 'var(--slide-accent)';
+    }
+    wrap.appendChild(inner);
+    headline.appendChild(wrap);
+  });
+}
+
+function revealHeadline(baseDelay) {
+  headline.querySelectorAll('.word-inner').forEach((el, i) => {
+    setTimeout(() => el.classList.add('in'), baseDelay + i * 75);
+  });
+}
+
+function hideHeadline() {
+  headline.querySelectorAll('.word-inner').forEach(el => el.classList.remove('in'));
+}
+
+/* ─── COUNTER HELPER ─────────────────────────────────── */
+function setCounter(n) {
+  counterEl.style.opacity = '0';
+  setTimeout(() => {
+    counterEl.textContent = String(n).padStart(2,'0') + ' / ' + String(TOTAL).padStart(2,'0');
+    counterEl.style.transition = 'opacity 0.35s ease';
+    counterEl.style.opacity = '1';
+  }, 160);
+}
+
+/* ─── DOTS UPDATE ─────────────────────────────────────── */
+function updateDots(n) {
+  dots.forEach(d => {
+    const active = parseInt(d.dataset.dot) === n;
+    d.classList.toggle('active', active);
+    d.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+}
+
+/* ─── SHOW TEXT ──────────────────────────────────────── */
+function showText(data, delay) {
+  eyebrowDyn.textContent = data.category;
+  eyebrowDyn.style.transition = 'opacity 0.5s ease, transform 0.5s var(--ease-main), color 0.6s ease';
+  eyebrowDyn.style.opacity  = '1';
+  eyebrowDyn.style.transform = 'translateX(0)';
+
+  buildHeadline(data.headline, data.colorWords);
+  revealHeadline(delay + 60);
+
+  subEl.textContent = data.sub;
+  setTimeout(() => subEl.classList.add('in'),    delay + 200);
+  setTimeout(() => ctasEl.classList.add('in'),   delay + 330);
+  setTimeout(() => badgesEl.classList.add('in'), delay + 450);
+}
+
+/* ─── HIDE TEXT ──────────────────────────────────────── */
+function hideText(dir) {
+  hideHeadline();
+  subEl.classList.remove('in');
+  ctasEl.classList.remove('in');
+  badgesEl.classList.remove('in');
+
+  eyebrowDyn.style.transition = 'opacity 0.3s ease, transform 0.35s ease';
+  eyebrowDyn.style.opacity   = '0';
+  eyebrowDyn.style.transform = `translateX(${dir}px)`;
+}
+
+/* ─── GO TO SLIDE ─────────────────────────────────────── */
+function goToSlide(n, isAuto) {
+  if (busy && !isAuto) return;
+  if (n === current) return;
+
+  busy = true;
+  const prev = current;
+  current = n;
+  const data = SLIDES[n - 1];
+
+  /* CSS vars on html + body */
+  html.setAttribute('data-slide', n);
+  body.setAttribute('data-slide', n);
+
+  /* Images */
+  bgImgs.forEach(img => {
+    const s = parseInt(img.dataset.slideImg);
+    if (s === prev)    { img.classList.remove('active'); img.classList.add('outgoing'); setTimeout(() => img.classList.remove('outgoing'), 900); }
+    else if (s === n)  { img.classList.add('active'); }
+  });
+
+  /* Dots & counter */
+  updateDots(n);
+  setCounter(n);
+
+  /* Text transition */
+  hideText(-40);
+  setTimeout(() => {
+    eyebrowDyn.style.transform = 'translateX(36px)';
+    showText(data, 0);
+  }, 360);
+
+  setTimeout(() => { busy = false; }, 600);
+  resetAuto();
+}
+
+/* ─── AUTO ADVANCE ───────────────────────────────────── */
+function resetAuto() {
+  clearInterval(autoTimer);
+  autoTimer = setInterval(() => {
+    goToSlide(current === TOTAL ? 1 : current + 1, true);
+  }, 5000);
+}
+
+/* ─── INIT FIRST SLIDE ───────────────────────────────── */
+function initSlide() {
+  const data = SLIDES[0];
+  html.setAttribute('data-slide', '1');
+  body.setAttribute('data-slide', '1');
+
+  eyebrowDyn.textContent = data.category;
+  eyebrowDyn.style.opacity   = '0';
+  eyebrowDyn.style.transform = 'translateX(0)';
+
+  buildHeadline(data.headline, data.colorWords);
+  subEl.textContent = data.sub;
+
+  document.querySelector('.hero-img[data-slide-img="1"]').classList.add('active');
+
+  /* Staggered reveal on load */
+  setTimeout(() => {
+    eyebrowDyn.style.transition = 'opacity 0.6s ease, color 0.6s ease';
+    eyebrowDyn.style.opacity = '1';
+  }, 300);
+  revealHeadline(400);
+  setTimeout(() => subEl.classList.add('in'),    700);
+  setTimeout(() => ctasEl.classList.add('in'),   860);
+  setTimeout(() => badgesEl.classList.add('in'), 1020);
+
+  updateDots(1);
+  setCounter(1);
+  resetAuto();
+}
+
+/* ─── DOT CLICKS ─────────────────────────────────────── */
+dots.forEach(dot => {
+  dot.addEventListener('click', () => goToSlide(parseInt(dot.dataset.dot)));
+  dot.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      goToSlide(parseInt(dot.dataset.dot));
+    }
+  });
+});
+
+/* ─── PAUSE ON HOVER ─────────────────────────────────── */
+heroEl.addEventListener('mouseenter', () => clearInterval(autoTimer));
+heroEl.addEventListener('mouseleave', () => resetAuto());
+
+/* ─── NAV SCROLL ─────────────────────────────────────── */
+let lastScroll = 0;
+const navBrandEl = document.querySelector('.nav-brand');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (navBrandEl) navBrandEl.classList.toggle('scrolled', y > 60);
+  lastScroll = y;
+}, { passive: true });
+
+/* ─── PARALLAX (desktop only) ─────────────────────────── */
+if (!isMobile && !prefersReducedMotion) {
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    const rate = y * 0.28;
+    bgImgs.forEach(img => {
+      img.style.transform = img.classList.contains('active')
+        ? `scale(1.0) translateY(${rate}px)`
+        : `scale(1.06) translateY(${rate}px)`;
+    });
+  }, { passive: true });
+}
+
+/* ─── MOBILE MENU ─────────────────────────────────────── */
+function openMobileMenu() {
+  mobileMenuEl.style.display = 'flex';
+  mobileMenuEl.classList.add('open');
+  hamburgerEl.classList.add('open');
+  hamburgerEl.setAttribute('aria-label', 'Close menu');
+  hamburgerEl.setAttribute('aria-expanded', 'true');
+  body.classList.add('mobile-menu-open');
+}
+
+window.closeMobileMenu = function() {
+  mobileMenuEl.classList.remove('open');
+  hamburgerEl.classList.remove('open');
+  hamburgerEl.setAttribute('aria-label', 'Open menu');
+  hamburgerEl.setAttribute('aria-expanded', 'false');
+  body.classList.remove('mobile-menu-open');
+  setTimeout(() => {
+    if (!mobileMenuEl.classList.contains('open')) mobileMenuEl.style.display = 'none';
+  }, 350);
+};
+
+hamburgerEl.addEventListener('click', () => {
+  if (mobileMenuEl.classList.contains('open')) closeMobileMenu();
+  else openMobileMenu();
+});
+hamburgerEl.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hamburgerEl.click(); }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && mobileMenuEl.classList.contains('open')) closeMobileMenu();
+});
+
+window.addEventListener('resize', () => {
+  syncNavMode();
+});
+
+/* ─── SECTION REVEALS ─────────────────────────────────── */
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.07, rootMargin: '0px 0px -44px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ─── STAT COUNTERS ───────────────────────────────────── */
+function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+function animCount(el, target, suffix, duration) {
+  const start = performance.now();
+  const step  = now => {
+    const p = Math.min((now - start) / duration, 1);
+    el.textContent = Math.round(easeOutCubic(p) * target) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const statObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el     = entry.target;
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    animCount(el, target, suffix, 1800);
+    statObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-target]').forEach(el => statObs.observe(el));
+
+/* ─── KEYBOARD SLIDE NAVIGATION ──────────────────────── */
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') goToSlide(current === TOTAL ? 1 : current + 1);
+  if (e.key === 'ArrowLeft')  goToSlide(current === 1 ? TOTAL : current - 1);
+});
+
+/* ─── BOOT ────────────────────────────────────────────── */
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    syncNavMode();
+    initSlide();
+  });
+} else {
+  syncNavMode();
+  initSlide();
+}
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+{
+  "name": "Blue Lagoon",
+  "slug": "blue-lagoon",
+  "url": "https://www.blackflybooze.com/our-products/blue-lagoon",
+  "series": "vodka",
+  "is_cocktail": false,
+  "abv": "7% ABV",
+  "size": "400ML",
+  "image_url": "https://www.blackflybooze.com/a/i/site/products/bluelagoon-product.png",
+  "description": "Bright, Crisp and beautifully Blue! It’s Black Fly’s Vodka Blue Lagoon with real pure lemon juice and the subtle flavours of orange liqueur. A Fun Fresh & Freezable Classic Cocktail. Freeze to slush right in the bottle for a Tropical Frozen Treat.",
+  "bullets": [
+    "A bar quality Blue Lagoon",
+    "Made with real lemon juice",
+    "7% VODKA",
+    "400mL non-breakable, resealable bottles",
+    "FREEZE TO SLUSH right in the bottle",
+    "No Gluten. Vegan. Kosher"
+  ],
+  "details": "A bar quality Blue Lagoon | Made with real lemon juice | 7% VODKA | 400mL non-breakable, resealable bottles | FREEZE TO SLUSH right in the bottle | No Gluten. Vegan. Kosher",
+  "product_numbers": "",
+  "video_links": [],
+  "links": [
+    {
+      "label": "Spirit Beverages",
+      "url": "https://www.blackflybooze.com/"
+    },
+    {
+      "label": "FAQ »",
+      "url": "https://www.blackflybooze.com/faq"
+    },
+    {
+      "label": "Link",
+      "url": "https://twitter.com/BlackFlyBooze"
+    },
+    {
+      "label": "Link",
+      "url": "https://www.facebook.com/BlackFlyBooze"
+    },
+    {
+      "label": "Link",
+      "url": "https://www.instagram.com/blackflybooze/"
+    },
+    {
+      "label": "OUR STORY",
+      "url": "https://www.blackflybooze.com#"
+    },
+    {
+      "label": "OUR STORY",
+      "url": "https://www.blackflybooze.com/our-story"
+    },
+    {
+      "label": "OUR TEAM",
+      "url": "https://www.blackflybooze.com/our-story/our-team"
+    },
+    {
+      "label": "CANADIAN",
+      "url": "https://www.blackflybooze.com/our-story/canadian"
+    },
+    {
+      "label": "GREEN INITIATIVES",
+      "url": "https://www.blackflybooze.com/our-story/green-initiatives"
+    },
+    {
+      "label": "OUR PLANT",
+      "url": "https://www.blackflybooze.com/our-story/our-plant"
+    },
+    {
+      "label": "OUR PRODUCTS",
+      "url": "https://www.blackflybooze.com/our-products"
+    },
+    {
+      "label": "MEDIA",
+      "url": "https://www.blackflybooze.com/media"
+    },
+    {
+      "label": "WHERE TO BUY",
+      "url": "https://www.blackflybooze.com/where-to-buy"
+    },
+    {
+      "label": "TASTEMONIALS",
+      "url": "https://www.blackflybooze.com/tastemonials"
+    },
+    {
+      "label": "CONTACT",
+      "url": "https://www.blackflybooze.com/contact-us"
+    },
+    {
+      "label": "Cocktail Ideas",
+      "url": "https://www.blackflybooze.com/our-products/blackfly-cocktails"
+    },
+    {
+      "label": "Maxx Raspberry Rush",
+      "url": "https://www.blackflybooze.com/our-products/maxx-raspberry-rush"
+    },
+    {
+      "label": "Maxx Orange Burst",
+      "url": "https://www.blackflybooze.com/our-products/maxx-orange-burst"
+    },
+    {
+      "label": "Maxx Cherry Bomb",
+      "url": "https://www.blackflybooze.com/our-products/maxx-cherry-bomb"
+    },
+    {
+      "label": "Maxx Lemon Drop",
+      "url": "https://www.blackflybooze.com/our-products/maxx-lemon-drop"
+    },
+    {
+      "label": "Vodka Crushed Sour Key",
+      "url": "https://www.blackflybooze.com/our-products/vodka-crushed-sour-key"
+    },
+    {
+      "label": "Gin Bramble",
+      "url": "https://www.blackflybooze.com/our-products/gin-bramble"
+    },
+    {
+      "label": "Vodka Crushed Cream Soda",
+      "url": "https://www.blackflybooze.com/our-products/vodka-crushed-cream-soda"
+    },
+    {
+      "label": "Cranberry Raspberry KING CAN",
+      "url": "https://www.blackflybooze.com/our-products/cranberry-raspberry"
+    },
+    {
+      "label": "Blueberry Citrus KING CAN",
+      "url": "https://www.blackflybooze.com/our-products/blueberry-citrus"
+    },
+    {
+      "label": "Vodka Lemonade",
+      "url": "https://www.blackflybooze.com/our-products/vodka-lemonade"
+    },
+    {
+      "label": "Vodka Sour Raspberry",
+      "url": "https://www.blackflybooze.com/our-products/vodka-sour-raspberry"
+    },
+    {
+      "label": "Vodka Crushed Orange",
+      "url": "https://www.blackflybooze.com/our-products/vodka-crushed-orange"
+    },
+    {
+      "label": "Vodka Crushed Root Beer",
+      "url": "https://www.blackflybooze.com/our-products/vodka-crushed-root-beer"
+    },
+    {
+      "label": "Vodka Crushed Black Cherry",
+      "url": "https://www.blackflybooze.com/our-products/vodka-crushed-black-cherry"
+    },
+    {
+      "label": "Vodka Crushed Pineapple Punch",
+      "url": "https://www.blackflybooze.com/our-products/vodka-crushed-pineapple-punch"
+    },
+    {
+      "label": "Vodka Sour Grape",
+      "url": "https://www.blackflybooze.com/our-products/vodka-sour-grape"
+    },
+    {
+      "label": "Gin Greyhound",
+      "url": "https://www.blackflybooze.com/our-products/gin-greyhound"
+    },
+    {
+      "label": "Tequila Sunrise",
+      "url": "https://www.blackflybooze.com/our-products/tequila-sunrise"
+    },
+    {
+      "label": "Tequila Margarita Can",
+      "url": "https://www.blackflybooze.com/our-products/tequila-margarita-can"
+    },
+    {
+      "label": "Long Island Iced Tea Can",
+      "url": "https://www.blackflybooze.com/our-products/long-island-iced-tea-can"
+    },
+    {
+      "label": "Rum Mojito",
+      "url": "https://www.blackflybooze.com/our-products/rum-mojito"
+    },
+    {
+      "label": "Vodka Crushed Punch",
+      "url": "https://www.blackflybooze.com/our-products/vodka-crushed-punch"
+    },
+    {
+      "label": "Blue Lagoon",
+      "url": "https://www.blackflybooze.com/our-products/blue-lagoon"
+    },
+    {
+      "label": "Vodka Cranberry",
+      "url": "https://www.blackflybooze.com/our-products/vodka-cranberry"
+    },
+    {
+      "label": "Tequila Margarita",
+      "url": "https://www.blackflybooze.com/our-products/tequila-margarita"
+    },
+    {
+      "label": "Miami Vice",
+      "url": "https://www.blackflybooze.com/our-products/miami-vice"
+    },
+    {
+      "label": "Piña Colada",
+      "url": "https://www.blackflybooze.com/our-products/rum-pina-colada"
+    },
+    {
+      "label": "Vodka Grapefruit",
+      "url": "https://www.blackflybooze.com/our-products/vodka-grapefruit"
+    },
+    {
+      "label": "Vodka Mixed Berry",
+      "url": "https://www.blackflybooze.com/our-products/vodka-mixed-berry"
+    },
+    {
+      "label": "Vodka Citrus",
+      "url": "https://www.blackflybooze.com/our-products/vodka-citrus"
+    },
+    {
+      "label": "Long Island Iced Tea",
+      "url": "https://www.blackflybooze.com/our-products/long-island-iced-tea"
+    },
+    {
+      "label": "Rum Punch",
+      "url": "https://www.blackflybooze.com/our-products/rum-punch"
+    },
+    {
+      "label": "Rum Runner",
+      "url": "https://www.blackflybooze.com/our-products/rum-runner"
+    },
+    {
+      "label": "Raspberry Mojito",
+      "url": "https://www.blackflybooze.com/our-products/raspberry-mojito"
+    },
+    {
+      "label": "Gin Lemon Drop",
+      "url": "https://www.blackflybooze.com/our-products/gin-lemon-drop"
+    },
+    {
+      "label": "Strawberry Margarita",
+      "url": "https://www.blackflybooze.com/our-products/tequila-strawberry-margarita"
+    },
+    {
+      "label": "Green Cocktail Mixer Pack",
+      "url": "https://www.blackflybooze.com/our-products/cocktail-mixer-pack-green"
+    },
+    {
+      "label": "Pink Cocktail Mixer Pack",
+      "url": "https://www.blackflybooze.com/our-products/cocktail-mixer-pack"
+    },
+    {
+      "label": "Purple Vodka Crushed Mixer",
+      "url": "https://www.blackflybooze.com/our-products/vodka-crushed-mixer-purple"
+    },
+    {
+      "label": "Blue Vodka Crushed Mixer Pack",
+      "url": "https://www.blackflybooze.com/our-products/vodka-crushed-mixer"
+    },
+    {
+      "label": "Spiked Lemonade",
+      "url": "https://www.blackflybooze.com/our-products/spiked-lemonade"
+    },
+    {
+      "label": "Gin Soda Fizz Grapefruit",
+      "url": "https://www.blackflybooze.com/our-products/gin-soda-fizz-grapefruit"
+    },
+    {
+      "label": "Gin Soda Fizz Mandarin Orange",
+      "url": "https://www.blackflybooze.com/our-products/gin-soda-fizz-mandarin-orange"
+    },
+    {
+      "label": "Gin Soda Fizz Mixer Pack",
+      "url": "https://www.blackflybooze.com/our-products/gin-soda-fizz-mixer-pack"
+    },
+    {
+      "label": "Vodka Lemonade Mixer Pack",
+      "url": "https://www.blackflybooze.com/our-products/vodka-lemonade-mixer-pack"
+    },
+    {
+      "label": "Miami Mixer",
+      "url": "https://www.blackflybooze.com/our-products/miami-mixer"
+    },
+    {
+      "label": "Red Vodka Crushed Mixer Pack",
+      "url": "https://www.blackflybooze.com/our-products/vodka-crushed-mixer-pink"
+    },
+    {
+      "label": "Cocktail Mixer Pack Pink",
+      "url": "https://www.blackflybooze.com/our-products/cocktail-mixer-pack-pink"
+    },
+    {
+      "label": "Hard Cranberry Raspberry",
+      "url": "https://www.blackflybooze.com/our-products/hard-cranberry-raspberry"
+    },
+    {
+      "label": "Spiced Rum Mulled Cider Bag In Box",
+      "url": "https://www.blackflybooze.com/our-products/spiced-rum-mulled-cider-box"
+    },
+    {
+      "label": "Vodka Cranberry Raspberry",
+      "url": "https://www.blackflybooze.com/our-products/vodka-cranberry-raspberry"
+    },
+    {
+      "label": "519-667-1555",
+      "url": "tel:519-667-1555"
+    },
+    {
+      "label": "Link",
+      "url": "https://instagram.com/blackflybooze/"
+    },
+    {
+      "label": "Privacy Policy",
+      "url": "https://www.blackflybooze.com/privacy-policy"
+    },
+    {
+      "label": "Green Monkey Creative",
+      "url": "https://greenmonkeycreative.com/"
+    }
+  ],
+  "local_image": "/Users/williamkizell/Integren Sites/BlackFly Booze/blackfly_content/images/blue-lagoon.png",
+  "site_image": "Assets/ProductLibrary/blue-lagoon/image.png"
+}
