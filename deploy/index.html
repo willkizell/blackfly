@@ -6,6 +6,7 @@
 <title>Black Fly Beverage Company — Canada's First Craft RTD</title>
 <meta name="description" content="Canada's first craft ready-to-drink producer. Not too sweet. Real pure juices. Gluten free, vegan & kosher. Est. 2005, London, Ontario.">
 <link rel="icon" type="image/png" href="Assets/blackflyfavicon.png">
+<link rel="preload" as="image" href="Assets/optimized/home-hero/bluelagoon-banner.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1374,12 +1375,12 @@ footer {
 
   <!-- Background image stack -->
   <div class="hero-bg" aria-hidden="true">
-    <img class="hero-img" src="Assets/RevisedHeroImages/bluelagoon-banner.png"      alt="" data-slide-img="1">
-    <img class="hero-img" src="Assets/RevisedHeroImages/king banner.png"            alt="" data-slide-img="2">
-    <img class="hero-img" src="Assets/RevisedHeroImages/max orange banner.png"      alt="" data-slide-img="3">
-    <img class="hero-img" src="Assets/RevisedHeroImages/miami vice.png"             alt="" data-slide-img="4">
-    <img class="hero-img" src="Assets/RevisedHeroImages/slide-teq-marg.png"        alt="" data-slide-img="5">
-    <img class="hero-img" src="Assets/RevisedHeroImages/tequilasunrise-banner.png" alt="" data-slide-img="6">
+    <img class="hero-img" src="Assets/optimized/home-hero/bluelagoon-banner.webp" alt="" data-slide-img="1" data-loaded="true" fetchpriority="high" decoding="async">
+    <img class="hero-img" data-src="Assets/optimized/home-hero/king-banner.webp" alt="" data-slide-img="2" loading="lazy" decoding="async">
+    <img class="hero-img" data-src="Assets/optimized/home-hero/max-orange-banner.webp" alt="" data-slide-img="3" loading="lazy" decoding="async">
+    <img class="hero-img" data-src="Assets/optimized/home-hero/miami vice.webp" alt="" data-slide-img="4" loading="lazy" decoding="async">
+    <img class="hero-img" data-src="Assets/optimized/home-hero/slide-teq-marg.webp" alt="" data-slide-img="5" loading="lazy" decoding="async">
+    <img class="hero-img" data-src="Assets/optimized/home-hero/tequilasunrise-banner.webp" alt="" data-slide-img="6" loading="lazy" decoding="async">
   </div>
 
   <!-- Gradient overlay -->
@@ -1623,6 +1624,17 @@ const navBrandTextEl = document.querySelector('.nav-brand-text');
 const bgImgs         = document.querySelectorAll('.hero-img');
 const dots           = document.querySelectorAll('.dot');
 
+function ensureHeroImageLoaded(slideNumber) {
+  const img = document.querySelector(`.hero-img[data-slide-img="${slideNumber}"]`);
+  if (!img) return;
+  const pendingSrc = img.getAttribute('data-src');
+  if (pendingSrc && !img.getAttribute('data-loaded')) {
+    img.src = pendingSrc;
+    img.setAttribute('data-loaded', 'true');
+    img.removeAttribute('data-src');
+  }
+}
+
 function syncNavMode() {
   const widths = [
     window.innerWidth || Number.MAX_SAFE_INTEGER,
@@ -1750,6 +1762,10 @@ function goToSlide(n, isAuto) {
   html.setAttribute('data-slide', n);
   body.setAttribute('data-slide', n);
 
+  ensureHeroImageLoaded(n);
+  const nextSlide = n === TOTAL ? 1 : n + 1;
+  ensureHeroImageLoaded(nextSlide);
+
   /* Images */
   bgImgs.forEach(img => {
     const s = parseInt(img.dataset.slideImg);
@@ -1794,6 +1810,7 @@ function initSlide() {
   subEl.textContent = data.sub;
 
   document.querySelector('.hero-img[data-slide-img="1"]').classList.add('active');
+  ensureHeroImageLoaded(2);
 
   /* Staggered reveal on load */
   setTimeout(() => {
