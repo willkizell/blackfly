@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details — Black Fly Beverage Company</title>
+<meta name="description" content="Black Fly product details, flavour notes, and where to buy.">
+<link rel="icon" type="image/png" href="Assets/optimized/blackflyfavicon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Confidential';
+  src: url('Assets/Confidential.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --accent: #1B6CA8;
+  --accent-dark: #124a75;
+  --accent-soft: #d7ebf8;
+  --surface: #efefef;
+  --panel: #f8f8f8;
+  --ink: #121212;
+  --ink-muted: #5a5a5a;
+  --line: #d8d8d8;
+  --font-display: 'Confidential', Impact, 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --ease-main: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--surface);
+  overflow-x: hidden;
+  padding-top: 100px;
+  transition: background-color 0.5s ease;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+.announce-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 36px;
+  z-index: 1000; display: flex; align-items: center;
+  background: var(--accent);
+  transition: background-color 0.4s ease;
+}
+.announce-track-wrap { overflow: hidden; width: 100%; }
+.announce-track {
+  display: flex; white-space: nowrap;
+  animation: marquee 30s linear infinite;
+}
+.announce-track span {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.20em;
+  text-transform: uppercase; color: rgba(255,255,255,0.94);
+}
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.nav-brand {
+  position: fixed; top: 10px; left: 5.5vw; z-index: 1200;
+  display: flex; align-items: flex-end; pointer-events: none;
+  transition: top 0.45s var(--ease-main), left 0.45s var(--ease-main);
+}
+.nav-brand-logo { pointer-events: all; }
+.nav-brand-logo img { height: 210px; transition: height 0.45s var(--ease-main); }
+.nav-brand-text {
+  display: none; margin-left: -20px; margin-bottom: 48px; pointer-events: none;
+  flex-direction: column; line-height: 1.1;
+}
+.nav-brand-text span {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--accent);
+  transition: color 0.4s ease;
+}
+.nav-brand.scrolled { top: 25px; left: 4vw; }
+.nav-brand.scrolled .nav-brand-logo img { height: 80px; }
+.nav-brand.scrolled .nav-brand-text { opacity: 0; }
+
+nav {
+  position: fixed; top: 36px; left: 0; right: 0; height: 64px;
+  z-index: 1050; display: flex; align-items: center; justify-content: flex-end;
+  padding: 0 4vw; background: rgba(0,0,0,0.96); backdrop-filter: blur(20px);
+}
+.nav-spacer { display: none; width: 120px; }
+.nav-links {
+  display: none; list-style: none; gap: 4px; align-items: center;
+}
+.nav-links li { position: relative; }
+.nav-links li.has-dropdown > a::after { content: ' ▾'; font-size: 9px; opacity: 0.6; }
+.nav-dropdown {
+  display: none; position: absolute; top: 100%; left: 0; min-width: 210px;
+  background: rgba(0,0,0,0.97); border: 1px solid rgba(255,255,255,0.08);
+  border-top: 2px solid var(--accent); padding: 6px 0;
+}
+.nav-links li.has-dropdown:hover .nav-dropdown { display: block; }
+.nav-dropdown a {
+  display: block !important; font-family: 'Oswald', sans-serif !important;
+  font-size: 12px !important; font-weight: 400 !important;
+  text-transform: uppercase !important; letter-spacing: 0.10em !important;
+  color: rgba(255,255,255,0.7) !important; padding: 10px 20px !important;
+}
+.nav-dropdown a:hover { color: #fff !important; background: var(--accent) !important; }
+nav .nav-links a {
+  display: inline-block; font-family: 'Oswald', sans-serif; font-size: 13px; font-weight: 500;
+  line-height: 1; text-transform: uppercase; letter-spacing: 0.07em;
+  color: #fff !important; padding: 8px 12px;
+}
+nav .nav-links a:hover, nav .nav-links a.active-page { background: var(--accent) !important; }
+
+.nav-hamburger {
+  display: flex; flex-direction: column; gap: 6px; cursor: pointer; padding: 10px; margin-left: auto;
+}
+.nav-hamburger span { width: 24px; height: 1.5px; background: #fff; transition: all 0.3s ease; }
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none; position: fixed; top: 100px; right: 0; bottom: 0; width: min(84vw, 360px);
+  padding: 28px 22px 36px; background: rgba(0,0,0,0.97); border-left: 1px solid rgba(255,255,255,0.08);
+  z-index: 1025; flex-direction: column; opacity: 0; pointer-events: none; transform: translateX(100%);
+  transition: opacity 0.3s ease, transform 0.35s var(--ease-main); overflow-y: auto;
+}
+.mobile-menu.open { display: flex; opacity: 1; pointer-events: all; transform: translateX(0); }
+.mobile-menu a {
+  width: 100%; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 18px; font-weight: 700; color: #fff; letter-spacing: 0.14em; text-transform: uppercase;
+}
+
+.product-wrap {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  background: var(--surface);
+  border: none;
+}
+.product-head {
+  display: grid;
+  grid-template-columns: minmax(340px, 0.95fr) minmax(420px, 1.05fr);
+  min-height: 620px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.product-visual {
+  background: linear-gradient(180deg, #f3f4f6 0%, #eceef1 100%);
+  border-right: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 44px;
+}
+.product-visual img {
+  width: 100%;
+  max-width: 380px;
+  max-height: 520px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgba(0,0,0,0.22));
+}
+.product-info {
+  padding: 58px 56px 44px;
+  background: #f6f7f9;
+}
+.product-series {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--accent);
+}
+.product-title {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: clamp(50px, 5.6vw, 92px);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  color: #121212;
+}
+.product-meta {
+  margin-top: 14px;
+  font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #666;
+}
+.product-desc {
+  margin-top: 28px;
+  font-size: 18px;
+  line-height: 1.62;
+  color: #454545;
+  max-width: 760px;
+}
+.product-bullets {
+  margin-top: 22px;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.product-bullets li {
+  font-size: 18px; font-weight: 600; color: #282828;
+  line-height: 1.4;
+  padding-left: 24px;
+  position: relative;
+}
+.product-bullets li::before {
+  content: '➤';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+}
+.cta-row {
+  margin-top: 30px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.cta-btn {
+  font-family: 'Oswald', sans-serif;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  background: #0b0b0b;
+  color: #fff;
+  border: 2px solid #222;
+  padding: 14px 22px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+}
+.cta-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.cocktail-panel {
+  padding: 34px 56px 42px;
+  display: grid;
+  grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  background: #f1f3f6;
+  border-bottom: 1px solid var(--line);
+}
+.cocktail-art {
+  border: 1px solid var(--line);
+  background: #f8f9fb;
+  padding: 18px;
+}
+.cocktail-art img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+}
+.cocktail-copy h3 {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3vw, 52px);
+  line-height: 0.9;
+}
+.cocktail-copy p {
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #4f4f4f;
+}
+
+footer {
+  margin-top: 0;
+  background: #0a0a0a;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 48px 8vw 32px;
+}
+.footer-main {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; gap: 24px;
+}
+.footer-left { display: flex; flex-direction: column; gap: 8px; }
+.footer-logo-img { height: 36px; width: auto; }
+.footer-tagline { font-size: 11px; color: rgba(255,255,255,0.28); }
+.footer-links { display: flex; gap: 28px; flex-wrap: wrap; justify-content: flex-end; }
+.footer-links a {
+  font-family: 'Oswald', sans-serif; font-size: 12px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.10em; color: #fff; padding: 5px 8px;
+}
+.footer-links a:hover { background: var(--accent); }
+.footer-copy { font-size: 10px; color: rgba(255,255,255,0.18); white-space: nowrap; }
+.footer-disclaimer {
+  border-top: 1px solid rgba(255,255,255,0.04); padding-top: 20px; text-align: center;
+  font-size: 10px; color: rgba(255,255,255,0.18); letter-spacing: 0.06em;
+}
+
+@media (min-width: 769px) {
+  nav { justify-content: space-between; }
+  .nav-brand-text { display: flex; }
+  .nav-spacer { display: block; }
+  .nav-links { display: flex !important; }
+  .nav-hamburger { display: none !important; }
+}
+
+@media (max-width: 768px) {
+  .product-head { grid-template-columns: 1fr; }
+  .product-visual { border-right: none; border-bottom: 1px solid var(--line); padding: 34px 22px; }
+  .product-info { padding: 34px 22px 30px; }
+  .product-title { font-size: clamp(44px, 14vw, 72px); }
+  .product-desc, .product-bullets li { font-size: 16px; }
+  .cocktail-panel { grid-template-columns: 1fr; padding: 24px 20px 30px; }
+  .footer-main { flex-direction: column; text-align: center; }
+  .footer-links { display: none !important; }
+  .footer-copy { white-space: normal; }
+}
+</style>
+</head>
+<body>
+
+<div class="announce-bar" aria-hidden="true">
+  <div class="announce-track-wrap">
+    <div class="announce-track">
+      <span>NOT TOO SWEET &nbsp;·&nbsp; REAL PURE JUICES &nbsp;·&nbsp; CANADIAN CRAFT &nbsp;·&nbsp; GLUTEN FREE &nbsp;·&nbsp; VEGAN &nbsp;·&nbsp; KOSHER &nbsp;·&nbsp; FIND YOUR FLAVOUR &nbsp;·&nbsp; ONTARIO'S FIRST MICRO-DISTILLERY &nbsp;·&nbsp; EST. 2005 &nbsp;·&nbsp; NOT TOO SWEET &nbsp;·&nbsp; REAL PURE JUICES &nbsp;·&nbsp; CANADIAN CRAFT &nbsp;·&nbsp; GLUTEN FREE &nbsp;·&nbsp; VEGAN &nbsp;·&nbsp; KOSHER &nbsp;·&nbsp; FIND YOUR FLAVOUR &nbsp;·&nbsp; ONTARIO'S FIRST MICRO-DISTILLERY &nbsp;·&nbsp; EST. 2005 &nbsp;·&nbsp;</span>
+    </div>
+  </div>
+</div>
+
+<div class="nav-brand" id="navBrand">
+  <a href="index.html" class="nav-brand-logo">
+    <img src="Assets/BlackFlyNeutralLogo.png" alt="Black Fly Beverage Company">
+  </a>
+  <div class="nav-brand-text" hidden>
+    <span>Spirit</span>
+    <span>Beverages</span>
+  </div>
+</div>
+
+<nav id="mainNav">
+  <div class="nav-hamburger" id="hamburger" role="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" tabindex="0">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<template id="desktopNavTemplate">
+  <div class="nav-spacer" aria-hidden="true"></div>
+  <ul class="nav-links" role="list">
+    <li><a href="index.html">Home</a></li>
+    <li class="has-dropdown">
+      <a href="OUR STORY/our-story.html">Our Story</a>
+      <div class="nav-dropdown">
+        <a href="OUR STORY/our-story.html">Our Story</a>
+        <a href="https://www.blackflybooze.com/our-team" target="_blank" rel="noopener">Our Team</a>
+        <a href="https://www.blackflybooze.com/canadian" target="_blank" rel="noopener">Canadian</a>
+        <a href="https://www.blackflybooze.com/green-initiatives" target="_blank" rel="noopener">Green Initiatives</a>
+        <a href="https://www.blackflybooze.com/our-plant" target="_blank" rel="noopener">Our Plant</a>
+      </div>
+    </li>
+    <li><a href="products.html" class="active-page">Our Products</a></li>
+    <li><a href="https://www.blackflybooze.com/media" target="_blank" rel="noopener">Media</a></li>
+    <li><a href="where-to-buy.html">Where To Buy</a></li>
+    <li><a href="https://www.blackflybooze.com/testimonials" target="_blank" rel="noopener">Testimonials</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</template>
+
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation" style="display:none;">
+  <a href="index.html" onclick="closeMobileMenu()">Home</a>
+  <a href="OUR STORY/our-story.html" onclick="closeMobileMenu()">Our Story</a>
+  <a href="products.html" onclick="closeMobileMenu()">Our Products</a>
+  <a href="https://www.blackflybooze.com/media" target="_blank" rel="noopener" onclick="closeMobileMenu()">Media</a>
+  <a href="where-to-buy.html" onclick="closeMobileMenu()">Where To Buy</a>
+  <a href="https://www.blackflybooze.com/testimonials" target="_blank" rel="noopener" onclick="closeMobileMenu()">Testimonials</a>
+  <a href="contact.html" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<main class="product-wrap" id="productWrap">
+  <section class="product-head">
+    <div class="product-visual">
+      <img id="productImage" src="" alt="">
+    </div>
+    <div class="product-info">
+      <span class="product-series" id="productSeries">PRODUCT SERIES</span>
+      <h1 class="product-title" id="productTitle">BLACK FLY PRODUCT</h1>
+      <div class="product-meta" id="productMeta"></div>
+      <p class="product-desc" id="productDesc"></p>
+      <ul class="product-bullets" id="productBullets"></ul>
+      <div class="cta-row">
+        <a class="cta-btn" href="where-to-buy.html">Where To Buy</a>
+        <a class="cta-btn" id="cocktailIdeasBtn" href="https://www.blackflybooze.com/media" target="_blank" rel="noopener">Cocktail Ideas</a>
+        <a class="cta-btn" href="products.html">« More Products</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cocktail-panel">
+    <div class="cocktail-art">
+      <img id="cocktailArt" src="" alt="Cocktail idea">
+    </div>
+    <div class="cocktail-copy">
+      <h3 id="cocktailTitle">COCKTAIL IDEAS</h3>
+      <p id="cocktailCopy">Discover easy serves and flavour pairings made for this Black Fly product.</p>
+    </div>
+  </section>
+</main>
+
+<footer role="contentinfo">
+  <div class="footer-main">
+    <div class="footer-left">
+      <a href="index.html" aria-label="Black Fly home">
+        <img src="Assets/blackflylogo.png" alt="Black Fly Beverage Company" class="footer-logo-img">
+      </a>
+      <span class="footer-tagline">Canada's First Craft RTD Producer · Est. 2005</span>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="OUR STORY/our-story.html">Our Story</a>
+      <a href="products.html">Products</a>
+      <a href="where-to-buy.html">Where To Buy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <span class="footer-copy">© 2026 Black Fly Beverage Company Inc.</span>
+  </div>
+  <div class="footer-disclaimer">Please drink responsibly. Must be of legal drinking age. Available in Canada and select US states.</div>
+</footer>
+
+<script src="Assets/data/products_catalog.js"></script>
+<script>
+(function() {
+'use strict';
+
+const body = document.body;
+const root = document.documentElement;
+const navEl = document.getElementById('mainNav');
+const hamburgerEl = document.getElementById('hamburger');
+const mobileMenuEl = document.getElementById('mobileMenu');
+const navBrandEl = document.getElementById('navBrand');
+const navBrandTextEl = navBrandEl.querySelector('.nav-brand-text');
+const desktopNavTemplate = document.getElementById('desktopNavTemplate');
+
+const productImageEl = document.getElementById('productImage');
+const productSeriesEl = document.getElementById('productSeries');
+const productTitleEl = document.getElementById('productTitle');
+const productMetaEl = document.getElementById('productMeta');
+const productDescEl = document.getElementById('productDesc');
+const productBulletsEl = document.getElementById('productBullets');
+const cocktailIdeasBtnEl = document.getElementById('cocktailIdeasBtn');
+const cocktailArtEl = document.getElementById('cocktailArt');
+const cocktailTitleEl = document.getElementById('cocktailTitle');
+const cocktailCopyEl = document.getElementById('cocktailCopy');
+
+const productsData = Array.isArray(window.BLACKFLY_PRODUCTS) ? window.BLACKFLY_PRODUCTS : [];
+
+function syncNavMode() {
+  const viewportWidth = Math.min(
+    window.innerWidth || 9999,
+    document.documentElement.clientWidth || 9999,
+    document.body.clientWidth || 9999,
+    window.visualViewport ? Math.round(window.visualViewport.width) : 9999
+  );
+  const mobile = viewportWidth <= 768;
+
+  let navLinksEl  = navEl.querySelector('.nav-links');
+  let navSpacerEl = navEl.querySelector('.nav-spacer');
+
+  if (mobile) {
+    if (navLinksEl) navEl.removeChild(navLinksEl);
+    if (navSpacerEl) navEl.removeChild(navSpacerEl);
+    mobileMenuEl.classList.remove('open');
+    mobileMenuEl.style.display = 'none';
+    navBrandTextEl.hidden = true;
+    navEl.style.justifyContent = 'flex-end';
+    hamburgerEl.style.display = 'flex';
+  } else {
+    if (!navEl.querySelector('.nav-links')) {
+      const tpl = desktopNavTemplate.content.cloneNode(true);
+      navEl.insertBefore(tpl, hamburgerEl);
+    }
+    navBrandTextEl.hidden = false;
+    navEl.style.justifyContent = '';
+    hamburgerEl.style.display = '';
+    if (mobileMenuEl.classList.contains('open')) closeMobileMenu();
+  }
+}
+
+function openMobileMenu() {
+  mobileMenuEl.style.display = 'flex';
+  mobileMenuEl.classList.add('open');
+  hamburgerEl.classList.add('open');
+  hamburgerEl.setAttribute('aria-expanded', 'true');
+  hamburgerEl.setAttribute('aria-label', 'Close menu');
+  body.classList.add('mobile-menu-open');
+}
+
+window.closeMobileMenu = function() {
+  mobileMenuEl.classList.remove('open');
+  hamburgerEl.classList.remove('open');
+  hamburgerEl.setAttribute('aria-expanded', 'false');
+  hamburgerEl.setAttribute('aria-label', 'Open menu');
+  body.classList.remove('mobile-menu-open');
+  setTimeout(() => {
+    if (!mobileMenuEl.classList.contains('open')) mobileMenuEl.style.display = 'none';
+  }, 350);
+};
+
+hamburgerEl.addEventListener('click', () => {
+  mobileMenuEl.classList.contains('open') ? closeMobileMenu() : openMobileMenu();
+});
+hamburgerEl.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hamburgerEl.click(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && mobileMenuEl.classList.contains('open')) closeMobileMenu();
+});
+
+window.addEventListener('scroll', () => {
+  navBrandEl.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+window.addEventListener('resize', syncNavMode);
+
+function toTitleSeries(series, isCocktail) {
+  const key = String(series || '').toLowerCase();
+  if (isCocktail) return `${key.toUpperCase()} SERIES · COCKTAIL`;
+  if (key === 'vodka') return 'VODKA SERIES';
+  if (key === 'tequila') return 'TEQUILA SERIES';
+  if (key === 'maxx') return 'MAXX SERIES';
+  if (key === 'gin') return 'GIN SERIES';
+  if (key === 'rum') return 'RUM SERIES';
+  if (key === 'mixer') return 'MIXER PACKS';
+  return 'BLACK FLY SERIES';
+}
+
+function accentForProduct(product) {
+  const slug = String(product.slug || '').toLowerCase();
+  const text = `${slug} ${product.name || ''} ${product.series || ''}`.toLowerCase();
+  const palette = {
+    blue:   { a: '#1B6CA8', d: '#124a75', s: '#d7ebf8' },
+    teal:   { a: '#0E9AA7', d: '#0a6771', s: '#cdeff2' },
+    green:  { a: '#5DBB63', d: '#2b6d31', s: '#d8f2db' },
+    lime:   { a: '#78BE20', d: '#4a7b13', s: '#e4f5cc' },
+    yellow: { a: '#D7A100', d: '#8f6b00', s: '#f5e7bf' },
+    orange: { a: '#E86A0C', d: '#9c4306', s: '#ffd9bc' },
+    pink:   { a: '#C2185B', d: '#7f0e3b', s: '#f4c9dc' },
+    red:    { a: '#C92A2A', d: '#7f1b1b', s: '#f3cdcd' },
+    purple: { a: '#7B2CBF', d: '#4E1C7A', s: '#e9d8ff' },
+    brown:  { a: '#8A5A3A', d: '#563622', s: '#e5d4c9' },
+    black:  { a: '#2F3742', d: '#1a2028', s: '#d7dde5' }
+  };
+
+  const bySlug = {
+    'long-island-iced-tea': palette.blue,
+    'long-island-iced-tea-can': palette.blue,
+    'gin-greyhound': palette.pink,
+    'gin-bramble': palette.purple,
+    'gin-lemon-drop': palette.yellow,
+    'gin-soda-fizz-grapefruit': palette.pink,
+    'gin-soda-fizz-mandarin-orange': palette.orange,
+    'blue-lagoon': palette.blue,
+    'blueberry-citrus': palette.blue,
+    'tequila-margarita': palette.green,
+    'tequila-margarita-can': palette.green,
+    'tequila-strawberry-margarita': palette.pink,
+    'tequila-sunrise': palette.orange,
+    'maxx-orange-burst': palette.orange,
+    'maxx-raspberry-rush': palette.pink,
+    'maxx-cherry-bomb': palette.red,
+    'maxx-lemon-drop': palette.yellow,
+    'vodka-grapefruit': palette.pink,
+    'vodka-crushed-orange': palette.orange,
+    'vodka-crushed-black-cherry': palette.red,
+    'vodka-crushed-root-beer': palette.brown,
+    'vodka-crushed-cream-soda': palette.brown,
+    'vodka-sour-grape': palette.purple,
+    'vodka-sour-raspberry': palette.pink,
+    'vodka-crushed-mixer-purple': palette.purple,
+    'vodka-crushed-mixer-pink': palette.pink,
+    'vodka-crushed-pineapple-punch': palette.yellow,
+    'vodka-lemonade': palette.yellow,
+    'spiked-lemonade': palette.yellow,
+    'miami-vice': palette.pink,
+    'miami-mixer': palette.pink,
+    'rum-pina-colada': palette.yellow,
+    'rum-punch': palette.red,
+    'rum-runner': palette.red,
+    'rum-mojito': palette.green
+  };
+
+  if (bySlug[slug]) return bySlug[slug];
+
+  const rules = [
+    { tokens: ['blue-lagoon', 'blueberry', 'citrus', 'blue'], pick: palette.blue },
+    { tokens: ['greyhound', 'grapefruit', 'mandarin', 'fizz'], pick: palette.teal },
+    { tokens: ['margarita', 'tequila', 'lime', 'paloma'], pick: palette.green },
+    { tokens: ['sunrise', 'pineapple', 'pina-colada', 'lemon-drop', 'lemonade'], pick: palette.yellow },
+    { tokens: ['orange', 'maxx-orange', 'orange-burst'], pick: palette.orange },
+    { tokens: ['miami-vice', 'rasp', 'berry', 'cran', 'cherry', 'strawberry', 'punch'], pick: palette.pink },
+    { tokens: ['sour-grape', 'bramble', 'grape'], pick: palette.purple },
+    { tokens: ['root-beer', 'cream-soda', 'cola', 'mulled-cider'], pick: palette.brown },
+    { tokens: ['long-island', 'maxx', 'vodka-crushed-mixer'], pick: palette.black }
+  ];
+
+  for (const rule of rules) {
+    if (rule.tokens.some(token => text.includes(token))) return rule.pick;
+  }
+
+  const series = String(product.series || '').toLowerCase();
+  if (series === 'tequila') return palette.green;
+  if (series === 'maxx') return palette.orange;
+  if (series === 'rum') return palette.red;
+  if (series === 'gin') return palette.teal;
+  return palette.blue;
+}
+
+function escapeHtml(text) {
+  return String(text || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getProductBySlug() {
+  const params = new URLSearchParams(window.location.search);
+  const slug = (params.get('slug') || '').trim().toLowerCase();
+  if (!slug) return productsData[0] || null;
+  return productsData.find(p => String(p.slug || '').toLowerCase() === slug) || productsData[0] || null;
+}
+
+function renderProduct(product) {
+  if (!product) return;
+
+  const accent = accentForProduct(product);
+  root.style.setProperty('--accent', accent.a);
+  root.style.setProperty('--accent-dark', accent.d);
+  root.style.setProperty('--accent-soft', accent.s);
+
+  const displayTitle = String(product.name || 'Black Fly Product').toUpperCase();
+  const metaBits = [product.abv, product.size].filter(Boolean);
+  const description = product.description || 'Crafted by Black Fly with real flavour and authentic spirit character.';
+  const bullets = Array.isArray(product.bullets) ? product.bullets.filter(Boolean) : [];
+
+  document.title = `${product.name || 'Product'} — Black Fly Beverage Company`;
+  productTitleEl.textContent = displayTitle;
+  productSeriesEl.textContent = toTitleSeries(product.series, !!product.is_cocktail);
+  productMetaEl.textContent = metaBits.join(' · ');
+  productDescEl.textContent = description;
+
+  const localPath = (() => {
+    const raw = String(product.local_image || '');
+    const marker = 'blackfly_content/images/';
+    const idx = raw.toLowerCase().indexOf(marker);
+    if (idx >= 0) return raw.slice(idx).replace(/\\\\/g, '/');
+    return '';
+  })();
+  const webpPath = `blackfly_content/images_webp/${encodeURIComponent(product.slug || '')}.webp`;
+  const img = webpPath || localPath || product.site_image || product.image_url || '';
+  const fallbackImg = localPath || product.site_image || product.image_url || '';
+  productImageEl.src = img;
+  productImageEl.onerror = () => { productImageEl.onerror = null; productImageEl.src = fallbackImg; };
+  productImageEl.alt = product.name || 'Black Fly product';
+
+  cocktailArtEl.src = img;
+  cocktailArtEl.onerror = () => { cocktailArtEl.onerror = null; cocktailArtEl.src = fallbackImg; };
+  cocktailArtEl.alt = `${product.name || 'Black Fly'} serving idea`;
+
+  if (bullets.length) {
+    productBulletsEl.innerHTML = bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('');
+  } else {
+    productBulletsEl.innerHTML = `<li>No Gluten. Vegan. Kosher.</li>`;
+  }
+
+  const videoLink = Array.isArray(product.video_links) && product.video_links.length ? product.video_links[0].url : '';
+  const fallbackCocktail = 'https://www.blackflybooze.com/media';
+  cocktailIdeasBtnEl.href = videoLink || fallbackCocktail;
+
+  const lowerName = String(product.name || 'this flavour').toLowerCase();
+  cocktailTitleEl.textContent = `${displayTitle} IDEAS`;
+  cocktailCopyEl.textContent = `Serving inspiration, pairing notes, and flavour-forward ideas for ${lowerName}.`;
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => {
+    syncNavMode();
+    renderProduct(getProductBySlug());
+  });
+} else {
+  syncNavMode();
+  renderProduct(getProductBySlug());
+}
+
+})();
+</script>
+</body>
+</html>
